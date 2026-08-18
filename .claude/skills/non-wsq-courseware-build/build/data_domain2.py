@@ -1,95 +1,184 @@
-"""
-Domain 2 — Empathise and Define with AI. Labs 4-6.
+"""Topic 2 — Problem Framing and Ideation with Design Thinking and Generative AI. Labs 4-6.
 
-Lab 4 runs AI-assisted user research and sentiment analysis on the supplied
-Meridian patient reviews and survey responses. Lab 5 synthesises that research
-into an empathy map and personas. Lab 6 runs the Define stage — clustering the
-insights into themes, then crafting a sharp point-of-view statement and
-How-Might-We questions that open the solution space for ideation in Lab 7.
+Case-study driven. Every lab uses the course ed-tools:
+  Design Thinking Studio — https://alfredang.github.io/designthinking/
+  Padlet Classroom Board — https://alfredang.github.io/padlet/
 """
-
-PROJECT_NOTE = (
- "BUILDING BLOCK — what you create in this lab becomes part of your Meridian Design Thinking Playbook, "
- "the connected project you assemble across all 12 labs."
-)
 
 DOMAIN2 = [
- dict(
- num=4, topic=2,
- title="Research and Understand Users with AI — Research Plan and Sentiment Analysis",
- objective="Run the first half of the Empathise stage with AI: draft a user-research plan and an interview discussion guide, then run sentiment analysis on the supplied patient reviews and survey responses to surface what patients love and what frustrates them, grouped by stage of the visit.",
- desc="Design Thinking begins with understanding real people. In this lab you use AI to accelerate the research "
- "work on the Meridian challenge. You start by drafting a short user-research plan and an empathy-led interview "
- "discussion guide for patients — open, non-leading questions that explore each part of the visit and the "
- "feelings around it. You then run sentiment analysis on the supplied patient reviews and open-ended survey "
- "responses, asking the AI to classify the sentiment and emotion and surface what patients love and what "
- "frustrates them across booking, waiting, consult and follow-up. Crucially, you sanity-check the AI's analysis "
- "against the raw text yourself — an AI summary is a first draft, and small samples mislead. " + PROJECT_NOTE,
- build="A user-research plan and a 20-minute patient interview discussion guide (open, non-leading questions), and a sentiment analysis of the supplied reviews and survey responses — overall sentiment, main emotions, what patients love, top frustrations grouped by visit stage, and the most telling verbatim quotes — sanity-checked against the raw text.",
- services="ChatGPT / Claude / Gemini, the supplied Meridian patient reviews and survey responses (labs/reference-pack/), your Lab 2 prompt library, sentiment-analysis prompting, an interview-guide structure",
- steps=[
- ("Draft the research plan and interview guide. Ask your assistant to prepare an interview discussion guide for patients about their visit experience. Paste the prompt below.",
-  "You are a UX researcher. We are redesigning the patient experience at Meridian, a neighbourhood clinic (booking, waiting, consult, follow-up). Draft a 20-minute patient interview discussion guide: a warm-up, 6-8 open, non-leading questions that explore each part of the visit and the feelings around it, and a wrap-up. Avoid leading questions and yes/no questions. Add three tips for interviewing with empathy."),
- ("Run sentiment analysis on real voice. Open the supplied reviews and survey responses (labs/reference-pack/meridian-patient-reviews.md) and paste them into the prompt below to classify sentiment and surface themes.",
-  "You are analysing patient feedback. Here are patient reviews and open-ended survey responses for Meridian clinic: <PASTE THE REVIEWS AND RESPONSES>. Analyse them: (1) overall sentiment split (positive / neutral / negative) with an approximate proportion, (2) the main emotions expressed, (3) the top things patients love, (4) the top frustrations, grouped by stage of the visit (booking, waiting, consult, follow-up), and (5) three of the most telling verbatim quotes. Note where the sample is too small to be confident."),
- ("Sanity-check the analysis against the raw text yourself. Read a handful of the reviews and confirm the AI's sentiment and themes actually match what people wrote — correct anything the AI over-stated or invented. This is the human-in-the-loop step.", ""),
- ("Deepen one theme. Pick the single strongest frustration and ask the assistant to pull every supporting quote and phrase for it, so you understand it fully before you build an empathy map. Paste the prompt below.",
-  "From the same feedback, focus on this frustration: <NAME THE FRUSTRATION>. List every review or response that touches it, the exact words patients used, which visit stage it sits in, and which patient groups seem most affected. Flag where the evidence is thin."),
- ("Save the research plan, interview guide and sentiment analysis as the first part of the Empathise section of your playbook. Note one line on the single strongest patient frustration and which patient group feels it most.", ""),
- ],
- test="You have an empathy-led interview guide (open, non-leading questions) and a sentiment analysis of the supplied feedback — overall sentiment, emotions, what patients love, frustrations grouped by visit stage and verbatim quotes — that you have checked against the raw text, with the strongest frustration identified, all saved in your playbook.",
- ),
- dict(
- num=5, topic=2,
- title="Synthesise Insights into an Empathy Map and Personas",
- objective="Run the second half of the Empathise stage with AI: turn your research and sentiment analysis into an empathy map (says, thinks, does, feels) and one or two research-grounded personas for the key patient groups, and plan how to validate them with real patients.",
- desc="Research only helps if it becomes shared understanding. In this lab you synthesise your Lab 4 findings "
- "into the classic empathy artefacts. You ask the AI to build an empathy map for a typical Meridian patient — "
- "what they say, think, do and feel — keeping every item grounded in the feedback and marking every inference "
- "to check. You then generate one or two personas that represent distinct patient groups (for example a busy "
- "working parent and an older patient less confident with digital tools), each with goals, frustrations, "
- "context and a memorable quote. Because an AI persona is a hypothesis and never a real user, you finish by "
- "planning exactly which details you must confirm through the real interviews from Lab 4. " + PROJECT_NOTE,
- build="An empathy map (says / thinks / does / feels) for a typical Meridian patient, one or two research-grounded personas for the key patient groups, and a clear validation plan naming which AI-generated details must be confirmed with real patients.",
- services="ChatGPT / Claude / Gemini, your Lab 4 sentiment analysis and interview guide, an empathy-map structure (says/thinks/does/feels), persona prompting",
- steps=[
- ("Build the empathy map. Ask the assistant to synthesise your research into an empathy map for a typical Meridian patient. Paste the prompt below (paste your Lab 4 analysis where shown).",
-  "From this patient feedback analysis — <PASTE YOUR LAB 4 SENTIMENT ANALYSIS> — build an empathy map for a typical Meridian patient. FORMAT: four sections — SAYS (quotes and phrases), THINKS (beliefs and worries, some unspoken), DOES (actions and behaviours), FEELS (emotions, at which points). Keep every item grounded in the feedback, and mark any item that is an inference we should verify with real patients."),
- ("Generate personas for the key groups. Ask the assistant to draft one or two personas that represent distinct patient groups from the research. Paste the prompt below.",
-  "Based on the feedback and empathy map, draft two distinct patient personas for Meridian — for example a busy working parent and an older patient less confident with digital tools. For each: a name and one-line summary, goals for a clinic visit, key frustrations (tied to the feedback), context (tech comfort, schedule, support), and one memorable quote. Flag which details are assumptions we must confirm with real patients."),
- ("Strip the stereotypes. Review the personas critically: remove any detail that is a stereotype rather than something the research supports, and make the two personas genuinely distinct. This is your judgement, not the AI's.", ""),
- ("Draft interview questions per persona. For each persona, ask the assistant for three interview questions tailored to them, so your Lab 4 guide can be adapted to each group. Paste the prompt below.",
-  "For each of our two Meridian personas <NAME THEM>, write three interview questions tailored to that person's likely goals and frustrations, that we could add to our patient interview guide. Keep them open and non-leading."),
- ("Plan validation. Note in your playbook exactly which parts of the empathy map and personas are AI inferences you must confirm through real interviews — an AI persona is a hypothesis to test, not a finding.", ""),
- ("Save the empathy map, personas, per-persona questions and validation notes as the second part of the Empathise section of your playbook. Note one line on the persona whose problem you most want to solve.", ""),
- ],
- test="You have an empathy map grounded in the feedback with inferences marked, one or two distinct research-grounded personas with goals, frustrations, context and a quote, per-persona interview questions, and a clear note of which AI-generated details must be validated with real patients — all saved as the Empathise section of your playbook.",
- ),
- dict(
- num=6, topic=2,
- title="Define the Problem — Cluster Insights, Craft the Point-of-View and How-Might-We Questions",
- objective="Run the Define stage with AI: cluster the empathy research into themes, synthesise a single sharp human-centred point-of-view statement, and generate a set of How-Might-We questions that open the solution space for ideation.",
- desc="A well-run Empathise stage produces a lot of raw insight; Define turns it into one sharp problem worth "
- "solving. In this lab you use AI to cluster your Lab 4-5 research into themes (affinity clustering), naming the "
- "recurring needs and pain points behind the Meridian patient experience. You then synthesise a human-centred "
- "point-of-view statement — user, need and insight — that frames the right problem without smuggling in a "
- "solution. Finally you turn the point-of-view into a set of How-Might-We questions that reframe the problem as "
- "an opportunity and open up ideation in Lab 7. You keep the human judgement central: you choose which theme to "
- "focus on and you own the final problem framing. " + PROJECT_NOTE,
- build="A themed clustering of the empathy research, a single sharp human-centred point-of-view statement (user + need + insight), and a set of How-Might-We questions (with 3 selected) ready to drive ideation.",
- services="ChatGPT / Claude / Gemini, your Lab 4-5 empathy map and personas, affinity-clustering prompting, a point-of-view statement structure (user + need + insight), How-Might-We generation",
- steps=[
- ("Cluster the insights into themes. Paste your Empathise findings into the prompt below to run an affinity clustering.",
-  "You are synthesising design research. Here are our empathy map, personas and feedback themes for the Meridian clinic challenge: <PASTE YOUR EMPATHISE FINDINGS>. Cluster the insights into 4-6 themes. For each theme: a short name, the pattern it captures, the user need behind it, and the evidence (which findings support it). Order the themes by how strongly the evidence supports them, and flag any theme that rests on thin evidence."),
- ("Choose your focus. From the themes, decide which one problem area you will frame and solve — the choice is yours, guided by user impact and the challenge scope, not the AI's. Note why you chose it.", ""),
- ("Craft the point-of-view. Ask the assistant to draft several human-centred point-of-view statements for your chosen theme. Paste the prompt below.",
-  "For our chosen theme <NAME THE THEME>, draft three human-centred point-of-view statements in the form: [a specific user] needs [a need, as a verb] because [a surprising insight from the research]. Keep them free of any solution. After the three, explain which is sharpest and why. Base every statement on our research, not on assumptions."),
- ("Refine and pick one. Edit the wording yourself so the point-of-view names a real user, a genuine need and a true insight from the research — then commit to a single POV statement and save it.", ""),
- ("Generate How-Might-We questions. Turn your POV into opportunity questions with the prompt below.",
-  "Turn this point-of-view statement into How-Might-We questions: <PASTE YOUR POV>. Generate 8-10 How-Might-We questions at different scopes — some narrow and concrete, some broad and ambitious — that open up the solution space without prescribing a solution. Then group them and recommend the 3 that best balance impact and openness for a brainstorming session."),
- ("Quality-check the framing. Confirm your POV and HMW questions still point at the user's real problem and do not hide a pre-baked solution. Trim any HMW that is really a solution in disguise.", ""),
- ("Save the themes, your chosen focus, the final point-of-view statement and the selected How-Might-We questions as the Define section of your playbook. Note one line on the How-Might-We question you will ideate against first.", ""),
- ],
- test="You have a themed clustering of the research, a single sharp human-centred point-of-view statement built from a real user, need and insight, and a set of How-Might-We questions (with 3 selected) that open the solution space without prescribing a solution — all saved as the Define section of your playbook.",
- ),
+    dict(
+        num=4,
+        topic=2,
+        title='GE Adventure Series — Reframing the Problem Instead of Fixing the Machine',
+        objective='Synthesise information from different sources and stakeholders to fully understand end-user needs.',
+        desc=('Learners practise the reframing move that turns a technical brief into a human one: building an '
+ 'empathy map from the case, extracting a Point of View statement, and generating How Might We '
+ 'questions at the right altitude — neither so broad they are useless nor so narrow they smuggle in '
+ 'the solution.'),
+        build=('A completed Empathize and Define stage in the Design Thinking Studio: empathy map, POV statement and '
+ 'a voted set of How Might We questions for the polyclinic scenario.'),
+        services='Design Thinking Studio, ChatGPT or Microsoft Copilot',
+        case=("GE Healthcare's MRI scanners were technically excellent, but designer Doug Dietz watched a small "
+ 'child cry with terror in front of one of his own machines. Up to 80% of paediatric patients had to '
+ 'be sedated to complete a scan — meaning an anaesthetist on standby, longer slots, higher cost and '
+ "real clinical risk. The engineering brief would have been 'make the scanner quieter'. Dietz reframed "
+ "it: the problem was not the machine's noise, it was a terrifying experience for a frightened child. "
+ 'The team painted the scanner rooms as pirate ships, jungles and space adventures, and trained '
+ "operators to narrate the scan as an adventure — 'hold very still while the ship goes through the "
+ "asteroid field'. Sedation rates dropped dramatically (reported as low as around 10% in redesigned "
+ "suites) and patient satisfaction rose sharply. Not one component of the scanner's imaging technology "
+ 'was changed.'),
+        scenario=('You work for a Singapore polyclinic group. Elderly patients frequently miss or abandon their health '
+ "screening appointments. The operations team's proposed solution is an SMS reminder system with a "
+ 'confirm button. Screening uptake has not moved in two years despite three reminder revamps.'),
+        steps=[
+            (('Trainer clicks Create New Workspace at https://alfredang.github.io/designthinking/ and shares '
+ 'the workspace code or QR.'), ''),
+            ('Click Join Workspace, enter the code and your display name.', ''),
+            (('Open the Empathize stage. In Empathy Map, post to Says, Thinks, Does and Feels for an elderly '
+ 'patient who skipped a screening.'), ''),
+            ('Post at least two entries into User Pain Points that are NOT about forgetting the appointment.', ''),
+            (("Move to the Define stage. In Problem Statement, write a POV: '[User] needs [need] because "
+ "[insight]'."), ''),
+            ('In How Might We Questions, post three HMW questions at different altitudes.', ''),
+            (('Use ChatGPT to generate five more HMW variants, then post only the ones that pass the altitude '
+ 'test.'), ''),
+            (('Vote on the HMW questions using the voting control; the top-voted question carries into Activity '
+ '5.'), ''),
+            (("DISCUSS — The engineering brief was 'make the scanner quieter'. Dietz's brief was different. "
+ 'State both as problem statements and explain what the reframe unlocked.'), ''),
+            (('DISCUSS — GE changed the experience, not the technology. In the polyclinic scenario, what is the '
+ "'paint the scanner' equivalent — and what is the 'make it quieter' trap?"), ''),
+            (('DISCUSS — Write a How Might We that is too broad, one that is too narrow, and one that is just '
+ 'right. What makes the third one workable?'), ''),
+            (("DISCUSS — Whose perspective is missing from an empathy map built only from the operations team's "
+ 'data?'), ''),
+            (('DISCUSS — Sedation rate was the number that proved the redesign worked. What single number would '
+ 'prove your polyclinic solution worked?'), ''),
+        ],
+        test=('Your Define stage holds a POV statement traceable to a specific empathy-map entry, and a top-voted '
+ 'HMW question that neither names a solution nor is too vague to answer.'),
+        debrief=('Reframing is the highest-leverage move in design thinking and the one teams skip under deadline '
+ "pressure. 'Make the scanner quieter' produces an incrementally better scanner; 'how might we make a "
+ "frightened seven-year-old feel brave' produces a pirate ship. Note what did not change: the imaging "
+ 'hardware, the physics, the budget for a new machine. The constraint was the same; the problem '
+ 'statement was different. The altitude test for a How Might We question: if there is only one obvious '
+ 'answer it is too narrow (the solution is hiding inside the question); if you cannot imagine any '
+ 'concrete answer it is too broad. For the polyclinic, the reminder-system framing assumes the barrier '
+ 'is forgetting. If the real barrier is fear of a bad result, fear of cost, or having nobody to '
+ 'accompany them, no reminder will ever fix it — and two years of flat uptake is the evidence.'),
+    ),
+    dict(
+        num=5,
+        topic=2,
+        title='IDEO Shopping Cart — Volume, Then Judgement',
+        objective='Ideation and brainstorming techniques enhanced by generative AI.',
+        desc=('Learners run a disciplined divergence–convergence cycle using Crazy 8s and structured brainstorming, '
+ 'amplify it with GenAI, then converge with dot voting — experiencing directly why mixing generation '
+ 'and evaluation suppresses the best ideas.'),
+        build=('A populated Ideate stage — brainstorming board, Crazy 8s, categorised ideas and a voted shortlist of '
+ 'three concepts to prototype.'),
+        services='Design Thinking Studio, ChatGPT or Microsoft Copilot',
+        case=("In 1999, ABC's Nightline gave the design firm IDEO five days to redesign the supermarket shopping "
+ 'cart on camera. The team did not start by designing. They went out and observed shoppers, '
+ 'interviewed store managers about theft and maintenance, and talked to a child-safety expert. They '
+ 'then ran structured brainstorms under explicit rules — defer judgement, encourage wild ideas, build '
+ "on others' ideas, go for quantity, be visual — and generated a large volume of concepts before "
+ 'converging. The result was a modular cart with detachable hand baskets, a child seat designed for '
+ 'safety, and a scanning system that skipped the checkout queue. Crucially it was never meant for mass '
+ 'production; it was a provocation that demonstrated the process. The famous rule from that studio: '
+ 'separate idea generation from idea evaluation, because judging while generating kills the unusual '
+ 'ideas first.'),
+        scenario=('Carry forward the top-voted How Might We question from Activity 4. Your team has 25 minutes to '
+ 'generate and converge on ideas for the polyclinic screening challenge, with a GenAI tool available '
+ 'as an idea multiplier.'),
+        steps=[
+            ('Open the Ideate stage in the Design Thinking Studio workspace.', ''),
+            (('Round 1 — silent, manual. Each person posts at least four ideas into Brainstorming Board. No '
+ 'discussion, no judging.'), ''),
+            ('Round 2 — Crazy 8s. Eight rapid variations on the most promising idea, posted into Crazy 8s Ideas.', ''),
+            (("Round 3 — AI amplification. Prompt: 'Give 15 diverse solution concepts for [your HMW question], "
+ "including 3 deliberately unconventional ones.'"), ''),
+            ('Post only the AI ideas that add something your group did not already have.', ''),
+            ('Group everything into themes using Idea Categories.', ''),
+            ('Dot vote in Voting & Prioritisation and shortlist the top three concepts.', ''),
+            (('Record in the workspace which of the three shortlisted ideas came from a human and which from '
+ 'the AI.'), ''),
+            (("DISCUSS — IDEO's rules include 'defer judgement' and 'encourage wild ideas'. What actually "
+ 'happens in a meeting when these are not enforced?'), ''),
+            (('DISCUSS — You generated ideas manually, then with AI. Compare the two sets — which was more '
+ 'diverse, and which was more useful?'), ''),
+            (('DISCUSS — The cart was never mass-produced. What is the value of a prototype that was never '
+ 'meant to ship?'), ''),
+            (('DISCUSS — Under what conditions does GenAI reduce the diversity of ideas in a room instead of '
+ 'increasing it?'), ''),
+            (('DISCUSS — Who should have the final vote on which idea proceeds — and what does that choice say '
+ 'about your organisation?'), ''),
+        ],
+        test=('Your Ideate stage shows a clear divergence phase and a separate convergence phase, with three '
+ 'shortlisted concepts and their provenance recorded.'),
+        debrief=('Two effects usually show up in the room. First, the manual round produces fewer ideas but more '
+ 'surprising ones, because they come from lived context the model does not have; the AI round produces '
+ 'more ideas but they cluster around the conventional centre of the training distribution. The '
+ 'productive pattern is manual-first, then AI to extend — running AI first anchors everyone to its '
+ "framing and measurably narrows the room. Second, groups that skip the 'defer judgement' rule "
+ 'converge far too early on the safe idea. The IDEO cart matters precisely because it was never '
+ "shipped: a prototype's job is to make an idea arguable and testable, not to be the final answer. Dot "
+ 'voting is not democracy for its own sake — it surfaces which ideas the group can actually rally '
+ 'behind before anyone spends money.'),
+    ),
+    dict(
+        num=6,
+        topic=2,
+        title='Rapid Prototyping with AI — From Concept to Testable Artefact in One Hour',
+        objective='Prototyping with AI-driven tools: rapid development and feedback.',
+        desc=('Learners use GenAI to draft prototype content and user flows, assemble a low-fidelity prototype, and '
+ "define an explicit test plan with falsifiable assumptions — practising 'build to think' rather than "
+ "'build to ship'."),
+        build=('A low-fidelity prototype (paper, slide or wireframe) with a written test plan, listed assumptions '
+ 'and the criteria that would prove the concept wrong.'),
+        services='Design Thinking Studio, ChatGPT or Microsoft Copilot, Adobe Firefly (optional)',
+        case=('A Singapore hospital team needed to test whether a self-service kiosk would cut queue times at an '
+ 'outpatient clinic. A scoped software build would have taken a quarter and a budget. Instead the team '
+ "used a GenAI tool to draft the screen copy and flow, printed the screens on paper, and ran a 'Wizard "
+ "of Oz' test in the clinic corridor — a staff member behind a curtain swapped the paper screens by "
+ 'hand while real patients used it. Within two days they learned that elderly patients did not fail at '
+ 'the touchscreen — they abandoned at the point where the kiosk asked for an NRIC, because they were '
+ 'not sure whether it was safe to enter it in public view. That single insight redirected the entire '
+ 'design, and it cost nothing but paper and two afternoons. Had they built the software first, they '
+ 'would have discovered it after the budget was spent.'),
+        scenario=('Take the top-voted concept from Activity 5. You have 50 minutes to make it testable by a real person '
+ '— not to build it.'),
+        steps=[
+            ('Open the Prototype stage in the Design Thinking Studio workspace.', ''),
+            ('Post your concept in one paragraph into Prototype Description.', ''),
+            (("Prompt the AI: 'Draft the user flow and screen-by-screen copy for [your concept]. Flag the three "
+ "steps most likely to cause drop-off.'"), ''),
+            ('Post the flow into User Flow and the key screens into Screens / Wireframes.', ''),
+            ('List every assumption your concept depends on in Assumptions — be ruthless.', ''),
+            ('Optionally use Adobe Firefly to generate a visual for the concept.', ''),
+            (('Move to the Test stage and write a Test Plan: who you would test with, the task you would set, '
+ 'and what result would prove you wrong.'), ''),
+            (('Swap workspaces with another group, run their prototype as a user, and post honest feedback into '
+ 'their User Feedback section.'), ''),
+            (('DISCUSS — The kiosk team learned the real barrier was privacy, not usability. Which of your '
+ 'assumptions, if wrong, would sink your concept fastest?'), ''),
+            (('DISCUSS — What is the cheapest possible artefact that would still generate a real reaction from '
+ 'a real user?'), ''),
+            ("DISCUSS — 'Build to think, not to ship.' What is the risk of a prototype that looks too polished?", ''),
+            (('DISCUSS — Where did GenAI genuinely save time here, and where would relying on it have hidden '
+ 'the privacy insight?'), ''),
+            ('DISCUSS — Write the one question you would ask a test user that could prove your concept wrong.', ''),
+        ],
+        test=('Your prototype can be run by someone from another group without you explaining it, and your test '
+ 'plan states in advance what result would falsify the concept.'),
+        debrief=("A prototype's purpose is to buy information at the lowest possible price. The kiosk team bought a "
+ "quarter's worth of learning for two afternoons and a stack of paper. Note the specific trap in "
+ 'polished prototypes: when an artefact looks finished, test users critique surface details and '
+ 'politely withhold fundamental objections — a rough paper screen invites honest reaction in a way a '
+ 'clean mockup does not. GenAI is genuinely excellent at the drafting layer here: screen copy, flow '
+ 'logic, edge cases, even the interview script. What it cannot do is stand in the corridor and watch a '
+ '74-year-old hesitate over her NRIC. Every prototype should ship with its falsification criteria '
+ 'written down in advance; a test you cannot fail is a demonstration, not a test.'),
+    ),
 ]

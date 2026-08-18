@@ -1,115 +1,172 @@
+"""Topic 1 — Foundations of Design Thinking, Agile and Generative AI. Labs 1-3.
+
+Case-study driven. Every lab uses the course ed-tools:
+  Design Thinking Studio — https://alfredang.github.io/designthinking/
+  Padlet Classroom Board — https://alfredang.github.io/padlet/
 """
-Domain 1 — Foundations of Design Thinking and Generative AI. Labs 1-3.
-
-THE CONNECTED PROJECT STARTS HERE, IN LAB 1.
-
-Every lab in this course takes one connected deliverable — the Meridian Design
-Thinking Playbook, for a fictional neighbourhood clinic redesigning its patient
-experience — one stage further through the Design Thinking process. Lab 1 sets up
-ChatGPT, Claude, Gemini and an AI image tool as a design-thinking toolkit and
-captures the challenge brief; Lab 2 builds the structured-prompting habit and a
-responsible-AI checklist; Lab 3 maps the AI-accelerated process and frames the
-challenge. A Meridian challenge brief with sample inputs is supplied; use your
-own non-confidential challenge instead wherever you prefer.
-"""
-
-SCENARIO = (
- "Meridian Community Health is a fictional neighbourhood clinic. Patients love the caring staff but are "
- "frustrated by the visit experience: booking an appointment is confusing and slow, the waiting room is "
- "crowded and it is never clear how long the wait will be, consultations feel rushed, and many patients leave "
- "unsure of their follow-up care. Meridian's small improvement team wants to redesign the end-to-end patient "
- "experience — book, arrive and wait, consult, and follow-up — in a human-centred way, and has asked you to "
- "run the project using Design Thinking with generative AI. Across this course you take the challenge through "
- "all five stages — Empathise, Define, Ideate, Prototype and Test — and on into storytelling, an "
- "AI-accelerated design sprint and delivery, assembling a Meridian Design Thinking Playbook. A challenge brief "
- "and sample inputs (patient reviews, survey responses and usability feedback) are supplied in "
- "labs/reference-pack/. Use this scenario only if you cannot use a real, non-confidential challenge of your "
- "own; your own challenge is always welcome."
-)
-
-PROJECT_NOTE = (
- "BUILDING BLOCK — what you create in this lab becomes part of your Meridian Design Thinking Playbook, "
- "the connected project you assemble across all 12 labs."
-)
 
 DOMAIN1 = [
- dict(
- num=1, topic=1,
- title="Set Up Your AI Design-Thinking Toolkit and Explore the Popular GenAI Tools",
- objective="Sign in to ChatGPT, Claude, Gemini and an AI image tool, explore how the popular generative AI tools differ on a design task, capture the Meridian challenge brief in your own words, and set up the playbook folder you use in every later lab.",
- desc="This lab gets your toolkit ready and gives you a feel for the popular generative AI tools before any "
- "design work begins. You sign in to your chosen generative AI assistants (ChatGPT, Claude and Gemini) and "
- "confirm an AI image tool is ready, then give the same simple design task to each so you can see how they "
- "differ in tone, structure and usefulness for design work. You read the supplied Meridian challenge brief and "
- "capture it in your own words as a short design brief, and you note the strengths of each tool for the stages "
- "ahead. By the end you have a working toolkit, a first feel for ChatGPT, Claude, Gemini and image generation, "
- "a captured challenge brief, and a playbook folder to hold everything. " + PROJECT_NOTE,
- build="A ready toolkit (assistants and an image tool signed in and tested), a short written comparison of how ChatGPT, Claude and Gemini handled the same design task, a captured Meridian challenge brief in your own words, and a Meridian-Design-Thinking-Playbook folder — all saved together.",
- services="ChatGPT (chat.openai.com), Claude (claude.ai), Gemini (gemini.google.com), an AI image tool (image generation in ChatGPT, Gemini, Copilot or a dedicated tool), the supplied Meridian challenge brief, a documents or notes folder",
- steps=[
- ("Create a project folder on your machine called 'Meridian-Design-Thinking-Playbook' so every output you make across the course stays together. Sign in to your chosen assistants (chat.openai.com, claude.ai, gemini.google.com) in separate tabs and confirm your AI image tool is available (image generation in ChatGPT or Gemini, Microsoft Copilot/Designer, or a dedicated tool such as Adobe Firefly or Leonardo.Ai).", ""),
- ("Test the toolkit so you know it responds. Send the simple prompt below to at least one assistant, then generate one test image in your image tool so you know it works.",
-  "Hello — I'm about to run a design thinking project to redesign a community health clinic's patient experience. In one short paragraph, remind me what the five stages of Design Thinking are and what each is for."),
- ("Explore the popular GenAI tools by giving the SAME design task to each you have access to (ChatGPT, Claude, Gemini). Paste the prompt below into each, then compare the answers.",
-  "You are a service design coach. In under 150 words, explain to a small clinic team how generative AI can help at each of the five Design Thinking stages when redesigning a patient experience. Use plain language and one concrete example per stage."),
- ("Compare and note the differences. In two or three lines in your playbook, note how the tools differed — length, tone, structure, how concrete each was — and which felt most useful for design work. This is your first evidence that the prompt and your review matter more than which tool you pick.", ""),
- ("Open the supplied Meridian challenge brief (labs/reference-pack/meridian-challenge-brief.md). Read it, then ask an assistant to help you restate the challenge in your own words as a short design brief. Paste the prompt below (paste the brief where shown).",
-  "You are a design thinking coach. Here is a challenge brief for a clinic redesign: <PASTE THE MERIDIAN BRIEF>. Restate it as a crisp one-paragraph design brief in plain language: who we are designing for, what the problem is, and what a good outcome looks like. Keep it human-centred and free of solutions."),
- ("Note the strengths of each tool for the work ahead — for example which you would reach for to analyse long feedback, which to brainstorm, which to generate images — so you can choose deliberately in later labs. Save the tool notes and your captured design brief as the opening pages of your playbook.", ""),
- ],
- test="You can send a prompt and get a reply in at least one assistant and generate a test image, you have compared how ChatGPT, Claude and Gemini handled the same design task, and you have captured the Meridian challenge in your own words as a short design brief — all saved in your Meridian-Design-Thinking-Playbook folder.",
- ),
- dict(
- num=2, topic=1,
- title="Write Effective Design Prompts and Apply Responsible, Human-in-the-Loop AI",
- objective="Learn the structured design-prompt pattern (role, context, task, format, constraints), turn a weak prompt into a strong one, build a small reusable prompt library, and write a responsible, human-in-the-loop AI checklist you apply to every output for the rest of the course.",
- desc="Prompting is the core skill of the course, and responsible use is the discipline that keeps it safe. In "
- "this lab you learn the structured design-prompt pattern — role, context, task, format, constraints — by "
- "improving a deliberately weak prompt and seeing how much more usable the structured draft is. You then save a "
- "reusable prompt template with clearly marked slots and build a small prompt library for the recurring "
- "design-thinking tasks, so you can reuse it in every later lab. Finally you write a short responsible, "
- "human-in-the-loop AI checklist — protect data, check for bias, validate with real people, be transparent — "
- "and apply it to every AI output for the rest of the course. " + PROJECT_NOTE,
- build="A weak-vs-structured prompt example that shows the difference, a reusable structured design-prompt template with marked slots, a small prompt library for recurring design tasks, and a one-page responsible, human-in-the-loop AI checklist — all saved in your playbook.",
- services="ChatGPT / Claude / Gemini, the structured prompt pattern (role, context, task, format, constraints), a reusable prompt template, a responsible-AI checklist",
- steps=[
- ("Feel the difference structure makes. First send the vague version ('How can AI help with design thinking for a clinic?') to an assistant, then send the structured version below, and compare how much more usable the second draft is.",
-  "You are an experienced service designer. CONTEXT: we are redesigning the patient experience at Meridian, a neighbourhood clinic; patients find booking confusing, waits unclear, consults rushed and follow-up forgotten. TASK: list the five Design Thinking stages and, for each, name one specific way a generative AI tool could help us on this clinic challenge. FORMAT: a table with columns Stage, How AI helps, What a human must still own. CONSTRAINTS: be concrete to this clinic; do not invent facts about Meridian beyond the brief."),
- ("Save a reusable prompt template with clearly marked slots so you can reuse it in every later lab: [ROLE], [CONTEXT], [TASK], [FORMAT], [CONSTRAINTS]. Ask the assistant to give you a clean blank template, then save it in your folder.", ""),
- ("Build a small prompt library. Ask the assistant to help you draft reusable templates for the recurring design-thinking tasks you will meet in this course. Paste the prompt below, then save the library.",
-  "Using the pattern ROLE / CONTEXT / TASK / FORMAT / CONSTRAINTS with [square-bracket] slots, draft 5 reusable prompt templates for these recurring design-thinking tasks: (1) sentiment analysis of user feedback, (2) building an empathy map, (3) brainstorming ideas from a How-Might-We question, (4) drafting a usability test plan, and (5) writing an executive summary. Keep each template short and clearly slotted."),
- ("Compare across tools if you can. Run your structured Step 1 prompt in a second assistant and note which gave the more useful, more grounded draft and any differences in tone or format. If you only have one, note its strengths for design work.", ""),
- ("Write a short responsible, human-in-the-loop AI checklist to apply to every output for the rest of the course: protect personal and patient data (never paste real records), check every AI insight and persona against real people, watch for bias and invented detail, and be transparent about AI assistance. Save it as a page of your playbook.", ""),
- ("Save the weak-vs-structured example, your prompt template, your prompt library and your responsible-AI checklist together. Keep the checklist open beside you for every later lab.", ""),
- ],
- test="You have a weak-vs-structured prompt example that clearly shows the difference, a reusable structured design-prompt template with marked slots, a small prompt library of 4-5 templates for the recurring tasks, and a one-page responsible, human-in-the-loop AI checklist — all saved in your playbook.",
- ),
- dict(
- num=3, topic=1,
- title="Map the AI-Accelerated Design Thinking Process and Frame Your Challenge",
- objective="Explore real-world use cases across sectors, sharpen the Meridian challenge into a clear scope with a target user and success measures, and build an opportunity map that shows where generative AI adds the most value across the five stages of the AI-accelerated Design Thinking process.",
- desc="Before running the process you need a well-framed challenge and a plan for where AI helps. In this lab "
- "you first use your assistant to explore how AI-powered Design Thinking is applied across product, education, "
- "healthcare and F&B, and pull out the patterns that apply to a clinic. You then sharpen the Meridian "
- "challenge: who exactly you are designing for, the scope (which parts of the visit), what is out of scope, and "
- "what a good outcome would look like. Finally you build an opportunity map across the five stages — Empathise, "
- "Define, Ideate, Prototype, Test — naming for each stage where generative AI's speed and breadth add value on "
- "this challenge and where a human must stay in control. This map is your plan for the AI-accelerated process "
- "and guides the rest of the course. " + PROJECT_NOTE,
- build="A short scan of AI-powered Design Thinking use cases across sectors, a sharpened Meridian challenge statement (target user, scope, out-of-scope, success measures), and an opportunity map showing where generative AI adds value across the five Design Thinking stages, with responsible-AI safeguards.",
- services="ChatGPT / Claude / Gemini, your Lab 1 challenge brief and Lab 2 prompt library, a challenge-framing structure (user, scope, success), an opportunity-map table across the five stages",
- steps=[
- ("Explore use cases to learn what is possible. Ask your assistant for real-world patterns of AI-powered Design Thinking across sectors and what transfers to a clinic. Paste the prompt below.",
-  "You are an innovation consultant. Give me a short scan of how AI-powered Design Thinking is used across four sectors — product design, education, healthcare and F&B. For each, give one concrete example of AI helping a design team, then finish with three patterns from these examples that would transfer to redesigning a community clinic's patient experience. Keep it concrete and realistic."),
- ("Sharpen the challenge. Ask the assistant to help you turn the Meridian brief into a tightly framed challenge with a target user, scope, out-of-scope and success measures. Paste the prompt below (paste your Lab 1 design brief where shown).",
-  "You are a service designer. Here is our clinic design brief: <PASTE YOUR LAB 1 BRIEF>. Help me frame it sharply. Propose: (1) the primary user we should focus on and why, (2) the scope — which parts of the patient visit we will redesign, (3) what is explicitly out of scope for this project, and (4) three measurable outcomes that would tell us the redesign worked. Give options where it helps and explain your reasoning."),
- ("Review and decide. From the AI's options, choose the primary user, the scope, the out-of-scope boundary and the success measures yourself — these are your calls, not the AI's. Write your final framed challenge in one short paragraph in your playbook.", ""),
- ("Build the opportunity map. Ask the assistant to map where AI adds value across the five stages for this specific challenge. Paste the prompt below.",
-  "For our framed Meridian clinic challenge, build an opportunity map across the five Design Thinking stages. FORMAT: a table with columns Stage (Empathise, Define, Ideate, Prototype, Test), Where generative AI adds most value here, The specific AI tool or technique, and What a human must own at this stage. Be specific to a clinic patient-experience redesign and honest about where AI helps little."),
- ("Pressure-test the map with a responsible-AI lens. Ask the assistant where using AI on this challenge could introduce bias, miss vulnerable patients, or over-rely on invented data — and how to guard against each. Add the safeguards to your map.",
-  "Review our opportunity map critically. For a clinic patient-experience redesign, where could relying on AI introduce bias, overlook vulnerable or less digitally-confident patients, or substitute invented data for real user contact? List the top risks and a practical safeguard for each, so we keep the process human-centred and fair."),
- ("Finalise: keep the sector scan, your framed challenge and the opportunity map (with safeguards) as one section of your playbook. Note one line on which two stages you expect AI to help most on this challenge, and why.", ""),
- ],
- test="You have a short cross-sector use-case scan, a sharply framed Meridian challenge (target user, scope, out-of-scope and measurable success), and an opportunity map across the five stages showing where generative AI adds value and where humans stay in control, with responsible-AI safeguards noted — saved in your playbook.",
- ),
+    dict(
+        num=1,
+        topic=1,
+        title='Airbnb — Diagnosing Why a Method Alone Does Not Save a Business',
+        objective='Integrate design thinking methodologies and agile principles to drive organisational innovation.',
+        desc=('Learners analyse the Airbnb turnaround to separate the three disciplines — Design Thinking (finding '
+ 'the right problem), Lean (validating the solution is worth building) and Agile (building it right) — '
+ 'and explain why starting with Agile alone would never have surfaced the photography insight.'),
+        build=('A completed Padlet board mapping the Airbnb story onto Design Thinking / Lean / Agile, plus a group '
+ 'position statement on what the marketplace platform should do first.'),
+        services='Padlet Classroom Board, ChatGPT or Microsoft Copilot',
+        case=('Airbnb, 2009. The company was weeks from failing, stuck at roughly $200 revenue a week. The founders '
+ 'noticed a pattern in the New York listings: the photographs were terrible, taken on cheap phone '
+ 'cameras in bad light. Rather than run an A/B test or ship a feature, Paul Graham told them to fly to '
+ 'New York and meet the hosts. They rented a camera, went door to door, and replaced the amateur '
+ 'photos with professional ones. Within a week revenue roughly doubled. It was not a scalable act and '
+ 'it was not in any sprint backlog — but it was the insight that unlocked the business, and it later '
+ 'became a funded, scaled service.'),
+        scenario=('Your team is the innovation unit of a regional marketplace platform whose bookings have flatlined. '
+ 'Analytics show visitors browse and leave. The engineering team wants to A/B test the checkout '
+ 'button. You suspect, as Airbnb did, that the real problem is not on the screen at all.'),
+        steps=[
+            ('Trainer creates the Padlet classroom and shares the classroom code and QR with the class.', ''),
+            (('Join the Padlet board at https://alfredang.github.io/padlet/ using the classroom code and your '
+ 'display name.'), ''),
+            ('Read the Airbnb case in the Learner Guide (Activity 1) with your group of 3–5.', ''),
+            ("In the section 'Right Problem', post what the real problem was and the evidence for it.", ''),
+            ("In the section 'Right Solution', post how the founders validated cheaply before scaling.", ''),
+            (("In the section 'Build It Right', post what Agile delivery would look like once the insight is "
+ 'proven.'), ''),
+            (('Use ChatGPT to stress-test your position: paste your problem statement and ask it to argue the '
+ 'opposite case.'), ''),
+            (("Post your group's one-sentence recommendation for the marketplace platform, then Like the two "
+ 'strongest posts from other groups.'), ''),
+            (('DISCUSS — Which of the three disciplines — Design Thinking, Lean or Agile — actually produced '
+ 'the photography insight, and why could the other two not have produced it?'), ''),
+            (("DISCUSS — The founders did something deliberately unscalable. When is 'do things that don't "
+ "scale' the right innovation strategy, and when is it an excuse to avoid rigour?"), ''),
+            (("DISCUSS — Map the story onto the Double Diamond. Where does 'fly to New York and meet the hosts' "
+ 'sit — Discover, Define, Develop or Deliver?'), ''),
+            (('DISCUSS — Your engineers want to A/B test the checkout button. Write the one question you would '
+ 'ask them to expose whether they are solving the right problem.'), ''),
+            (('DISCUSS — How would you have used GenAI here — and what part of this story could GenAI NOT have '
+ 'done for you?'), ''),
+        ],
+        test=('Your board shows the story correctly split across all three disciplines, and your recommendation '
+ 'names a discovery action before any build action.'),
+        debrief=('The photography insight came from Empathise, not from analytics. Agile would have optimised the '
+ "wrong thing faster — a better checkout button on a listing nobody wanted to book. Lean's "
+ 'contribution was the cheap validation (a handful of listings, one week, one rented camera) before '
+ 'any engineering investment. The trap the class should name out loud: teams reach for Agile because '
+ 'it feels productive, and end up building the wrong thing right. GenAI could have clustered the '
+ "review complaints and drafted interview guides in minutes, but it could not have sat in a host's "
+ 'living room and noticed the light. Empathy is still human work; AI compresses the analysis around '
+ 'it.'),
+    ),
+    dict(
+        num=2,
+        topic=1,
+        title='Netflix vs Blockbuster — Innovation as an Operating System',
+        objective=('Cultivate design thinking as a viable tool to foster new innovations; drivers of organisational '
+ 'growth.'),
+        desc=('Learners contrast an organisation that treated innovation as a repeatable operating system with one '
+ 'that optimised its existing model, and identify the specific organisational conditions — purpose, '
+ 'autonomy, and what gets measured — that allowed one to self-disrupt and prevented the other.'),
+        build=("A Padlet comparison board plus a written 'what we would have to stop measuring' statement for the "
+ "learner's own organisation."),
+        services='Padlet Classroom Board, ChatGPT or Microsoft Copilot',
+        case=("In 2000 Reed Hastings offered to sell Netflix to Blockbuster for $50 million. Blockbuster's CEO "
+ 'reportedly laughed him out of the room. Blockbuster had 9,000 stores and made a large share of its '
+ 'profit from late fees — a revenue stream that depended on customers being unhappy. Netflix removed '
+ 'late fees entirely, then cannibalised its own profitable DVD-by-mail business to launch streaming in '
+ '2007, then cannibalised licensed content by producing originals from 2013. Blockbuster filed for '
+ 'bankruptcy in 2010. Netflix did not win on a single idea; it won because it repeatedly ran the '
+ 'innovation loop against itself while its competitor optimised the business it already had.'),
+        scenario=('You lead innovation at an established Singapore firm whose most profitable product line depends on a '
+ 'customer inconvenience — a booking fee, a lock-in contract, or a manual process customers pay to '
+ 'have done for them. A start-up has just launched a free alternative. The board wants a response by '
+ 'the end of the quarter.'),
+        steps=[
+            ('Rejoin the Padlet classroom board and open the Activity 2 section.', ''),
+            (('In your group, list every Blockbuster metric you can infer from the case in the sub-section '
+ "'What they measured'."), ''),
+            ('Post one metric from your own organisation that quietly protects the status quo.', ''),
+            (("Ask ChatGPT: 'What early signals should a DVD rental chain have tracked in 2000 to detect "
+ "streaming disruption?' and evaluate whether those signals were knowable then."), ''),
+            ("Post your group's answer to 'what we would have to STOP measuring to innovate honestly'.", ''),
+            ("Comment on another group's post, naming one risk in their proposal.", ''),
+            (("DISCUSS — Blockbuster's late fees were both its profit engine and its biggest customer pain "
+ 'point. What is the equivalent in your own organisation?'), ''),
+            (('DISCUSS — Netflix cannibalised two of its own successful businesses. What made that '
+ 'organisationally possible, and what would block it where you work?'), ''),
+            (("DISCUSS — 'Measure things that matter' — what was Blockbuster measuring that made the decision "
+ 'to decline look rational at the time?'), ''),
+            (("DISCUSS — Was Blockbuster's failure a failure of ideas, of execution, or of the operating system "
+ 'around both? Defend your answer.'), ''),
+            (('DISCUSS — Where could GenAI have given Blockbuster early warning, and would leadership have '
+ 'believed it?'), ''),
+        ],
+        test=('Your board names at least one real metric in your own organisation that discourages innovation, and '
+ 'one concrete change to it.'),
+        debrief=('Blockbuster did not lack information — it lacked an operating system that let unwelcome information '
+ 'change a decision. Its metrics rewarded protecting late-fee revenue, so every rational manager '
+ "defended it. This is the 'measure things that matter' principle in its negative form: a metric that "
+ 'cannot change a decision is decoration, and a metric that punishes the future protects the past. '
+ "Netflix's advantage was structural, not creative: purpose and autonomy at the top, cheap experiments "
+ 'underneath, and a willingness to let a new bet eat an old one. GenAI would have flagged the trend, '
+ 'but the barrier was never detection — it was the incentive to act.'),
+    ),
+    dict(
+        num=3,
+        topic=1,
+        title='Positioning GenAI in the Innovation Loop — Where It Helps and Where It Lies',
+        objective='Latest trends in design thinking; how generative AI enhances design thinking and agile processes.',
+        desc=('Learners run the same persona-generation task through a GenAI tool, then interrogate the output '
+ 'against an evidence test, to build a working rule for where GenAI belongs in the design thinking '
+ 'loop and where its confident fluency becomes a liability.'),
+        build=("A GenAI-generated persona set annotated with evidence gaps, and a group 'AI use rule' posted to "
+ 'Padlet.'),
+        services='ChatGPT or Microsoft Copilot, Padlet Classroom Board',
+        case=("A Singapore bank's innovation team used a large language model to generate customer personas for a "
+ 'new savings product aimed at gig-economy workers. The AI produced five polished, confident personas '
+ 'in under a minute, complete with names, incomes, quotes and frustrations. The team built a concept '
+ "around 'Marcus, 29, a Grab driver saving for a HDB flat'. When they finally ran six real interviews, "
+ "the actual gig workers' dominant anxiety was not saving for a flat at all — it was irregular income "
+ 'smoothing within a single month, and a deep distrust of anything that locked their money away. The '
+ 'AI personas were plausible, internally consistent, well-written, and wrong. They were a compression '
+ 'of what the internet says about gig workers, not evidence about these gig workers.'),
+        scenario=('Your team has two weeks to produce a validated problem statement. A colleague proposes skipping the '
+ "interviews because 'the AI personas are good enough and we're behind schedule'."),
+        steps=[
+            ('Open ChatGPT or Microsoft Copilot.', ''),
+            (("Prompt: 'Create 3 detailed user personas for a savings product aimed at gig-economy workers in "
+ "Singapore. Include name, age, income pattern, goals, frustrations and a representative quote.'"), ''),
+            ('Read the output as a group and mark every claim that is an assumption rather than evidence.', ''),
+            (("Prompt the AI again: 'For each persona, list what evidence would be required to confirm it, and "
+ "what would falsify it.'"), ''),
+            ('Compare the two outputs — note how much more useful the second framing is.', ''),
+            (("Draft your group's one-sentence rule for using GenAI in discovery and post it to the Padlet "
+ 'Activity 3 section.'), ''),
+            ('Like the rule you find most defensible from another group and comment why.', ''),
+            (('DISCUSS — The AI personas were plausible but wrong. What property of large language models makes '
+ 'fluent output a poor proxy for truth?'), ''),
+            (('DISCUSS — Which parts of the design thinking loop can GenAI genuinely accelerate, and which '
+ 'parts must stay human? Draw the line and justify it.'), ''),
+            (('DISCUSS — Your colleague says the interviews can be skipped. Give the strongest version of their '
+ 'argument, then rebut it.'), ''),
+            (('DISCUSS — How would you make an AI-generated persona falsifiable — what evidence would prove it '
+ 'wrong?'), ''),
+            (('DISCUSS — What governance would you put in place so AI-generated insight is always labelled as '
+ 'unvalidated?'), ''),
+        ],
+        test=('Your annotated persona set clearly separates assumption from evidence, and your posted rule states '
+ 'both where GenAI is allowed and where it is not.'),
+        debrief=('A language model generates the statistically likely, not the locally true. That is exactly what you '
+ 'want for divergence — volume, range, provocations, first drafts — and exactly what you must not '
+ "trust for convergence, where a wrong-but-confident persona sends a whole quarter's work in the wrong "
+ 'direction. The workable rule most groups arrive at: use GenAI to widen the funnel and to synthesise '
+ 'evidence you already collected; never use it as the evidence itself. Practically, every AI-generated '
+ 'artefact should carry a provenance label — who or what produced it, and what real-world evidence has '
+ 'since confirmed or refuted it. Note also the failure was caught only because someone eventually '
+ 'talked to six real people; six interviews is a small price for not building the wrong product.'),
+    ),
 ]

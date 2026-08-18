@@ -1,20 +1,25 @@
 """
 SINGLE SOURCE OF TRUTH — C924 Generative AI for Design Thinking (non-WSQ).
 
-An intensive, two-day, hands-on course on combining the Design Thinking
-methodology with general-purpose generative AI assistants (ChatGPT, Claude and
-Gemini) and AI image and prototyping tools to run the full human-centred process
-faster — Empathise, Define, Ideate, Prototype and Test — and then story-tell,
-deliver and run AI-accelerated design sprints. Learners take one connected
-challenge — redesigning the patient experience at Meridian Community Health, a
-fictional neighbourhood clinic — through the entire process across two days,
-assembling a Meridian Design Thinking Playbook. Every artifact (PPT, LP, LG,
-LG.md) and every lab is generated from this module + data_domainN.py so they
-stay 100% aligned.
+A two-day, hands-on course on fast-tracking innovation by combining Design
+Thinking, Lean and Agile with generative AI. Learners work through twelve
+real-world case studies — Airbnb, Netflix, GE, IDEO, Spotify, DBS Bank and
+Boeing among them — using the browser-based ed-tools at
+https://alfredang.github.io/ to diagnose what actually drives innovation, frame
+and reframe problems, generate and prototype ideas, run dual-track agile
+delivery, and scale and measure innovation across an organisation. Every
+artifact (PPT, LP, LG, LG.md) and every lab is generated from this module +
+data_domainN.py so they stay 100% aligned.
+
+Content is carried over from the approved master courseware for the Fast-Track
+Innovations with Agile Design Thinking and Generative AI course and re-expressed
+to the Tertiary Infotech NON-WSQ house standard: the entire funding and
+compliance layer is removed.
 
 NON-WSQ RULES — the engine enforces these, do not reintroduce them here:
-  * NO assessment of any kind (no WA/SAQ, no PP, no case study, no marking).
+  * NO assessment of any kind (no WA/SAQ, no Case Study instrument, no marking).
   * NO SSG / SkillsFuture / WSQ funding or subsidy content.
+  * NO TSC / Skills Framework ability (A#) or knowledge (K#) code mapping.
   * NO TRAQOM survey, NO digital attendance, NO 75% attendance rule.
   * NO TGS course reference — this course carries the plain code C924.
 """
@@ -23,108 +28,104 @@ NON-WSQ RULES — the engine enforces these, do not reintroduce them here:
 TITLE        = "Generative AI for Design Thinking (C924)"
 SHORT_TITLE  = "Generative AI for Design Thinking (C924)"   # used in output filenames
 COURSE_CODE  = "C924"                                        # non-WSQ code — never a TGS- ref
-VERSION      = "v1.0"
-VERSION_DATE = "27 July 2026"
+VERSION      = "v2.0"
+VERSION_DATE = "18 August 2026"
 ORG          = "Tertiary Infotech Academy Pte Ltd"
 UEN          = "UEN: 201200696W"
 TRAINER      = "Dr. Alfred Ang"
 DAYS         = 2
-MODE         = "Instructor-led, hands-on practical labs"
+MODE         = "Instructor-led, case-study driven practical labs"
 
 DARK_THEME = False
 
+# ------------------------------------------------------------------ ed-tools (browser-based, no install)
+EDTOOLS = [
+    ("Design Thinking Studio", "https://alfredang.github.io/designthinking/",
+     "A shared five-stage design thinking workspace (Empathise, Define, Ideate, Prototype, Test). The trainer "
+     "creates a workspace and shares the code or QR; learners join with the code and a display name, then post "
+     "into the stage sections."),
+    ("Padlet Classroom Board", "https://alfredang.github.io/padlet/",
+     "An online classroom board for posting, comparing and voting on group output. Learners join with the "
+     "classroom code, add posts (text, image, link, YouTube or PDF) into named sections, and like and comment "
+     "on each other's work."),
+]
+
 # ------------------------------------------------------------------ outcomes
 LEARNING_OUTCOMES = [
-    "LO1: Explain how Design Thinking works in the age of AI, set up an AI design-thinking toolkit (ChatGPT, Claude, Gemini and an image generator), and understand the popular generative AI tools used for innovation.",
-    "LO2: Write effective prompts for innovation and apply responsible, human-in-the-loop AI practice to every stage of the process.",
-    "LO3: Map the AI-accelerated Design Thinking process, frame a human-centred challenge, and map where generative AI adds the most value across the five stages.",
-    "LO4: Run the Empathise stage with AI — conduct AI-assisted user research and sentiment analysis, and build an empathy map and personas grounded in real feedback.",
-    "LO5: Run the Define stage with AI — synthesise insights into themes, and craft a sharp point-of-view statement and How-Might-We questions.",
-    "LO6: Run the Ideate stage with AI — generate ideas at scale, and select, refine and visualise the strongest concepts.",
-    "LO7: Run the Prototype and Test stages with AI — create rapid prototypes, plan usability testing, gather and analyse feedback, and iterate.",
-    "LO8: Story-tell and deliver with AI — craft compelling stories and pitches, run an AI-accelerated design sprint, and measure and embed AI-supported Design Thinking.",
+    "LO1: Integrate design thinking methodologies and agile principles to drive organisational innovation using generative AI.",
+    "LO2: Synthesise stakeholder inputs to uncover end-user needs for successful innovation.",
+    "LO3: Lead design thinking projects using project management tools and techniques to enhance organisational performance.",
+    "LO4: Develop strategies for agile design thinking to enhance product and service innovation.",
 ]
 LO_TITLES = [
-    "Toolkit & GenAI tools",
-    "Prompt & responsible AI",
-    "Map & frame",
-    "Empathise with AI",
-    "Define with AI",
-    "Ideate & select",
-    "Prototype & test",
-    "Story-tell & deliver",
+    "Integrate DT, Agile & AI",
+    "Uncover user needs",
+    "Lead the delivery",
+    "Scale the innovation",
 ]
 
 # ------------------------------------------------------------------ topics
-# `concepts` are plain strings ("Title — explanation.") so they render cleanly
-# as both slide tiles and Learner-Guide bullets. `weighting` = share of course time.
+# `concepts` are plain strings so they render cleanly as both slide tiles and
+# Learner-Guide bullets. `weighting` = share of course time.
 TOPICS = [
     dict(num=1, code="01",
-         title="Foundations of Design Thinking and Generative AI",
-         subtitle="Introduction to Design Thinking and Generative AI · Popular GenAI tools (ChatGPT, Claude, image generators) · Writing effective prompts for innovation · The AI-accelerated Design Thinking process",
+         title="Foundations of Design Thinking, Agile, and Generative AI for Problem-Solving",
+         subtitle="Design Thinking · Lean · Agile · Generative AI · The innovation operating system",
          weighting="25%",
          concepts=[
-            "Design Thinking in one view — Design Thinking is a human-centred, iterative way to solve problems by deeply understanding people, framing the right problem, generating many ideas, prototyping quickly and testing with real users; its five stages are Empathise, Define, Ideate, Prototype and Test, often drawn as a double diamond.",
-            "Design Thinking in the age of AI — generative AI does not replace the human-centred mindset; it accelerates the work at every stage, turning hours of research, writing and drafting into minutes so the team spends more time with users, on judgement, and on decisions.",
-            "Traits of a design thinker — empathy, curiosity, comfort with ambiguity, a bias to action and optimism; AI augments these by widening the options you can explore, surfacing patterns you might miss, and giving you a fast first draft to react to.",
-            "How AI augments creativity — a generative AI assistant is a tireless brainstorming, drafting and analysis partner: it proposes more ideas, reframes problems, drafts personas and prototypes, and analyses feedback, so a small team can explore a far larger solution space.",
-            "Popular GenAI tools for innovation — ChatGPT, Claude and Gemini are general-purpose chat assistants that turn a prompt into a draft; paired with an AI image generator (built into ChatGPT or Gemini, Microsoft Copilot/Designer, Adobe Firefly or Leonardo.Ai) they cover research, ideation and prototyping. The prompting and review skills transfer across all of them.",
-            "Prompting is the core skill — a good design prompt gives the AI a role, the context (the challenge, the user, the stage), the exact task, the output format you want and any constraints; a vague ask gives a vague draft, a structured ask gives a usable one.",
-            "The AI-accelerated Design Thinking process — you map the five stages and, for each, decide where AI's speed and breadth help most and where a human must stay in control; AI is layered onto the process, not swapped in for it.",
-            "Human-AI collaboration — the best results pair human empathy and judgement with AI's speed and breadth; the human owns the challenge, the users and the decisions, while the AI drafts, suggests and analyses under review.",
-            "Responsible, human-in-the-loop use — every AI output is a first draft to be checked for accuracy, fairness, bias and invented detail; you protect participants' personal data, never treat an AI persona as a real user, and validate every insight and idea with real people.",
+            "Design Thinking explores the problem space with empathy; Lean validates that a solution is viable; Agile builds it right, incrementally.",
+            "Design Thinking asks 'are we building the right thing?'; Agile asks 'are we building the thing right?' — they are completing, not competing.",
+            "The Double Diamond (Discover, Define, Develop, Deliver) alternates divergent and convergent thinking across two linked diamonds.",
+            "Design Thinking's five stages — Empathise, Define, Ideate, Prototype, Test — are iterative and non-linear, not a waterfall.",
+            "Generative AI compresses the expensive parts of the loop: synthesising research, generating idea volume, and drafting prototypes in minutes.",
+            "AI accelerates the loop but never replaces the human judgement, empathy and validation that make innovation trustworthy.",
          ]),
     dict(num=2, code="02",
-         title="Empathise and Define with AI",
-         subtitle="Researching and understanding users with AI · Sentiment analysis, empathy maps and personas · Synthesising insights and defining problems · Framing How-Might-We questions",
-         weighting="30%",
-         concepts=[
-            "Empathise — the goal is to deeply understand the people you are designing for: their needs, frustrations, context and emotions, gathered through research, observation and interviews rather than assumptions.",
-            "AI-assisted user research — AI drafts research plans and discussion guides, generates open, non-leading interview questions, and quickly summarises notes, transcripts and open-ended survey responses so you spend more time listening and less time writing up.",
-            "Sentiment analysis — AI reads a large set of reviews, comments or survey responses and classifies the sentiment and emotion behind them, surfacing what people love, what frustrates them, and the strength of feeling, far faster than reading each by hand.",
-            "Empathy maps — from the research, AI drafts an empathy map (what users say, think, do and feel) that builds shared understanding, with every inference marked to check against real users.",
-            "Personas — AI drafts one or more research-grounded personas that represent real user groups — their goals, needs, frustrations and context — which you then correct and validate; an AI persona is a hypothesis, never a real user.",
-            "Define — the goal is to synthesise what you learned into a single, sharp problem statement: framing the right problem is what makes the rest of the process worthwhile.",
-            "Synthesising insights (affinity clustering) — AI groups a mass of raw research notes into themes and patterns, naming the recurring needs and pain points so the signal rises out of the noise.",
-            "Point-of-view statements — AI helps craft a human-centred point-of-view (a specific user + a real need + a surprising insight) that frames the problem without smuggling in a solution.",
-            "Framing How-Might-We questions — AI turns the point-of-view into How-Might-We questions that reframe the problem as an opportunity and open up the solution space for ideation without prescribing the answer.",
-         ]),
-    dict(num=3, code="03",
-         title="Ideate and Prototype with AI",
-         subtitle="Generating ideas at scale with AI · Selecting and refining concepts · Creating rapid prototypes with AI · Visualising solutions (concept visuals, wireframes, service blueprints)",
+         title="Problem Framing and Ideation: Leveraging Design Thinking and Generative AI",
+         subtitle="Framing · Personas · Empathy maps · How Might We · Ideation · Rapid prototyping",
          weighting="25%",
          concepts=[
-            "Ideate — the goal is to generate a wide range of ideas before narrowing; generative AI is a natural brainstorming partner, producing many diverse concepts from your How-Might-We questions for the team to build on.",
-            "Generating ideas at scale — you prompt the assistant to generate ideas in quantity, take different perspectives (a nurse, a patient, a budget-holder), and combine and remix ideas, pushing past the obvious first answers into novel territory.",
-            "Selecting and refining concepts — AI helps score and rank ideas against criteria (impact, effort, desirability) and refine the shortlist, but you — not the AI — decide which concepts to carry forward.",
-            "Visualising solutions with concept visuals — AI image tools turn the strongest ideas into quick concept visuals so people can react to something concrete rather than argue over words.",
-            "Prototype — the goal is to make ideas tangible cheaply, so you can learn from them; a prototype is anything that makes an idea real enough to test — a storyboard, a wireframe, a mock service flow.",
-            "Creating rapid prototypes with AI — low-code platforms, AI-driven wireframing and image generation let a non-designer turn a chosen concept into a storyboard or clickable-looking prototype in minutes, without design or coding skills.",
-            "Storyboards and wireframes — a storyboard shows how a user experiences a solution step by step; a low-fidelity wireframe shows a screen's structure without final visual design, keeping testers focused on the experience, not the styling.",
-            "Service blueprints — for service experiences, AI helps draft a service blueprint (the user journey plus the front-stage and behind-the-scenes steps that support it) and reveal the gaps and risky moments before you build.",
-            "Speed and learning over polish — every prototype exists to be tested and thrown away or improved; the value is the learning, so keep fidelity low and iterate fast.",
+            "A design challenge is framed as a single memorable sentence, then converted into a 'How Might We' question that is neither too broad nor too narrow.",
+            "A Point of View statement — [User] needs [need] because [insight] — turns raw research into a designable problem.",
+            "Personas represent target users through goals, pain points, behaviours and demographics; build three to five detailed personas to start.",
+            "An Empathy Map captures what the user Says, Thinks, Does and Feels, plus Pains and Gains, to expose contradictions.",
+            "Ideation separates idea generation from idea evaluation — go for volume first, judge later; use Brainstorm, Brainwrite, Crazy 8s, Worst Possible Idea and SCAMPER.",
+            "Prototypes are built to think: low-resolution, quick and cheap artefacts that make an idea experienceable and testable.",
+            "GenAI is a research synthesiser and an idea multiplier — but every AI-generated persona or insight must be validated against real user evidence.",
+         ]),
+    dict(num=3, code="03",
+         title="Agile Development and AI for Rapid Solution Delivery",
+         subtitle="Agile mindset · Scrum · Backlogs · User stories · Estimation · Sprints with AI",
+         weighting="25%",
+         concepts=[
+            "Being Agile is a mindset of responding to change; doing Agile is running the ceremonies — organisations need both.",
+            "Scrum delivers the highest value in the shortest time through an empirical process of transparency, inspection and adaptation.",
+            "The Scrum Team: the Product Owner owns the 'what' and the backlog; the Scrum Master enables the process; the Developers own the 'how'.",
+            "Ideas decompose into Epics, Features, User Stories and Tasks; a user story is the three C's — Card, Conversation, Confirmation.",
+            "Story points estimate relative size and complexity, not duration; velocity is measured only on fully 'done, done' stories.",
+            "Dual-track agile runs a continuous discovery track (Design Thinking) beside a delivery track (Scrum sprints), feeding a validated backlog.",
+            "GenAI drafts user stories and acceptance criteria, generates test data and summarises retrospectives — the team still owns the decision.",
          ]),
     dict(num=4, code="04",
-         title="Test, Story-tell and Deliver with AI",
-         subtitle="Testing ideas and gathering feedback · Iterating with AI · Crafting compelling stories and pitches · Running AI-accelerated design sprints · Measuring and embedding the practice",
-         weighting="20%",
+         title="Scaling and Sustaining Innovations with Agile Design Thinking and Generative AI",
+         subtitle="Scaling · Stakeholders · Sensemaking · Systems thinking · Resources · Metrics",
+         weighting="25%",
          concepts=[
-            "Test — the goal is to put the prototype in front of real users, learn what works and what does not, and iterate; testing is where assumptions meet reality.",
-            "AI-enhanced usability testing — AI drafts a usability test plan and tasks focused on your riskiest assumption, generates A/B variations of a design to compare, and analyses open-ended feedback to surface patterns, severity and what to fix.",
-            "Outcome prediction as a signal — AI can predict which variation or change is likely to work best, but the prediction is a signal to validate with real users, never a conclusion in itself.",
-            "Iterating with AI — Design Thinking is iterative, not linear; from the test findings AI helps you prioritise changes and decide which stage to loop back to (often Empathise or Ideate) before the next round.",
-            "Crafting compelling stories — a design decision only lands if the story does; AI helps turn the research, the problem and the tested solution into a clear, human narrative that leads with the user and the impact.",
-            "Pitches and presentations — AI drafts a concise pitch and an executive summary for decision-makers, stating the problem, the insight, the concept and the evidence in the first two minutes, with the detail kept in reserve.",
-            "Running an AI-accelerated design sprint — the five stages can be compressed into a fast, time-boxed sprint; AI accelerates each day's work (map and research, sketch and decide, prototype, test) so a small team reaches a tested concept in days, not weeks.",
-            "Measuring success — you define metrics for AI-supported Design Thinking across process (time-to-insight, ideas tested), quality (how grounded the work is in real users) and outcome (the user-experience measures you set when framing).",
-            "Embedding AI-supported Design Thinking — you turn a one-off project into a repeatable practice with a reusable prompt library and visible responsible-AI guardrails, so the whole team runs empathy, ideation and testing the same way.",
+            "Scaling design thinking means changing the operating system — purpose and autonomy, measuring what matters, and deciding from learning.",
+            "Hypothesis-Driven Development frames a change as a belief plus the metric that would prove or disprove it.",
+            "Stakeholder buy-in for AI-driven innovation is earned with evidence and small wins, not with slideware.",
+            "Sensemaking turns ambiguous, conflicting signals into a shared narrative the organisation can act on.",
+            "Systems thinking sees interconnectedness, synthesis, emergence, feedback loops and causality — the whole, not the parts.",
+            "Innovation metrics must span customer value, business value and societal value, and must drive an actual decision.",
+            "Resource management with AI tools frees expert time for judgement work; governance keeps AI use responsible and auditable.",
          ]),
 ]
 
 # ------------------------------------------------------------------ day themes
+# Kept short — a long theme overflows the two-column schedule slide.
 DAY_THEMES = {
-    1: "Foundations, framing, Empathise and Define — set up an AI design-thinking toolkit (ChatGPT, Claude, Gemini and an image generator), learn to write effective design prompts and use AI responsibly, map the AI-accelerated Design Thinking process and frame the Meridian clinic challenge, then run Empathise (AI research, sentiment analysis, empathy map, personas) and Define (cluster insights, point-of-view, How-Might-We)",
-    2: "Ideate, Prototype, then Test, Story-tell and Deliver — generate ideas at scale, select, refine and visualise concepts, build rapid prototypes (storyboard, wireframe, service blueprint), then test with usability testing, A/B and feedback analysis, iterate, craft a compelling story and pitch, run an AI-accelerated design sprint and assemble the Meridian Design Thinking Playbook",
+    1: "Foundations of Design Thinking, Lean and Agile with generative AI, then problem framing, ideation and rapid prototyping",
+    2: "Agile delivery with AI, then scaling, sustaining and measuring innovation across the organisation",
 }
 
 # ------------------------------------------------------------------ schedule
@@ -134,74 +135,74 @@ DAY_THEMES = {
 def SCHEDULE(lab_titles):
     return {
      1: (DAY_THEMES[1], [
-        ("9:30","9:50",20,"admin","Welcome, course introduction and ground rules, and setup: signing in to ChatGPT, Claude and Gemini and an AI image tool, and confirming each is ready for the labs"),
-        ("9:50","10:20",30,"topic","TOPIC 01 — Foundations of Design Thinking and Generative AI: Design Thinking and the five stages in the age of AI; traits of a design thinker and how AI augments creativity; popular GenAI tools (ChatGPT, Claude, Gemini and image generators); writing effective prompts for innovation; the AI-accelerated Design Thinking process and responsible, human-in-the-loop use (concepts + live demo)"),
+        ("9:30","9:50",20,"admin","Welcome, course introduction and ground rules, and setup: opening the Design Thinking Studio and Padlet Classroom Board at alfredang.github.io, joining the classroom and confirming each is ready for the labs"),
+        ("9:50","10:20",30,"topic","TOPIC 01 — Foundations of Design Thinking, Agile, and Generative AI for Problem-Solving: how Design Thinking, Lean and Agile fit together; the Double Diamond; the five stages as an iterative loop; where generative AI compresses the loop and where human judgement stays (concepts + live demo)"),
         ("10:20","11:20",60,"lab","Hands-on: "+lab_titles([1])),
         ("11:20","11:35",15,"break","Tea break"),
         ("11:35","12:35",60,"lab","Hands-on: "+lab_titles([2])),
         ("12:35","13:30",55,"lab","Hands-on: "+lab_titles([3])),
         ("13:30","14:30",60,"lunch","Lunch break"),
-        ("14:30","15:00",30,"topic","TOPIC 02 — Empathise and Define with AI: researching and understanding users with AI; sentiment analysis of reviews and survey responses; empathy maps and personas; synthesising insights with affinity clustering; defining the problem with a point-of-view statement; framing How-Might-We questions (concepts + live demo)"),
+        ("14:30","15:00",30,"topic","TOPIC 02 — Problem Framing and Ideation: Leveraging Design Thinking and Generative AI: framing a design challenge and converting it into How-Might-We questions; point-of-view statements, personas and empathy maps; ideation techniques (Brainstorm, Brainwrite, Crazy 8s, Worst Possible Idea, SCAMPER); prototyping to think (concepts + live demo)"),
         ("15:00","16:00",60,"lab","Hands-on: "+lab_titles([4])),
         ("16:00","17:00",60,"lab","Hands-on: "+lab_titles([5])),
         ("17:00","17:15",15,"break","Tea break"),
         ("17:15","18:15",60,"lab","Hands-on: "+lab_titles([6])),
-        ("18:15","18:30",15,"recap","Day 1 recap and Q&A — the framed challenge, the Empathise and Define outputs, and a look ahead to Ideate, Prototype and Test on Day 2"),
+        ("18:15","18:30",15,"recap","Day 1 recap and Q&A — what the case studies showed about finding the right problem, and a look ahead to agile delivery and scaling on Day 2"),
      ]),
      2: (DAY_THEMES[2], [
-        ("9:30","9:45",15,"recap","Day 1 recap and project check-in — revisit the framed challenge, empathy research, point-of-view and How-Might-We questions before ideating"),
-        ("9:45","10:15",30,"topic","TOPIC 03 — Ideate and Prototype with AI: generating ideas at scale with AI; taking different perspectives, combining and remixing ideas; selecting and refining concepts with a scoring matrix; visualising solutions with concept visuals; creating rapid prototypes — storyboards, wireframes and service blueprints (concepts + live demo)"),
+        ("9:30","9:45",15,"recap","Day 1 recap and check-in — revisit the framing, ideation and prototyping work before moving into agile delivery"),
+        ("9:45","10:15",30,"topic","TOPIC 03 — Agile Development and AI for Rapid Solution Delivery: being Agile versus doing Agile; Scrum roles and the empirical process; decomposing ideas into epics, features, user stories and tasks; story points and velocity; dual-track agile; where GenAI drafts and where the team decides (concepts + live demo)"),
         ("10:15","11:15",60,"lab","Hands-on: "+lab_titles([7])),
         ("11:15","11:30",15,"break","Tea break"),
         ("11:30","12:30",60,"lab","Hands-on: "+lab_titles([8])),
         ("12:30","13:25",55,"lab","Hands-on: "+lab_titles([9])),
         ("13:25","14:25",60,"lunch","Lunch break"),
-        ("14:25","14:55",30,"topic","TOPIC 04 — Test, Story-tell and Deliver with AI: usability test plans, A/B variations and AI feedback analysis; iterating with AI; crafting compelling stories and pitches; running an AI-accelerated design sprint; measuring success and embedding AI-supported Design Thinking (concepts + live demo)"),
+        ("14:25","14:55",30,"topic","TOPIC 04 — Scaling and Sustaining Innovations with Agile Design Thinking and Generative AI: changing the operating system rather than running more workshops; hypothesis-driven development; earning stakeholder buy-in with evidence; sensemaking and systems thinking; resource management and governance; innovation metrics that change a decision (concepts + live demo)"),
         ("14:55","15:55",60,"lab","Hands-on: "+lab_titles([10])),
         ("15:55","16:55",60,"lab","Hands-on: "+lab_titles([11])),
         ("16:55","17:10",15,"break","Tea break"),
         ("17:10","18:15",65,"lab","Hands-on: "+lab_titles([12])),
-        ("18:15","18:30",15,"recap","Course wrap-up: the complete Meridian Design Thinking Playbook, running AI-accelerated design sprints, measuring and embedding AI-supported design thinking responsibly, and next steps"),
+        ("18:15","18:30",15,"recap","Course wrap-up: the innovation operating system you have assembled across twelve case studies, how to run dual-track agile with AI at home, and next steps"),
      ]),
     }
 
 # ------------------------------------------------------------------ deck content
 COURSE_OVERVIEW = dict(
     section_title="Course Fundamentals",
-    concepts_title="What Generative AI for Design Thinking Really Is",
+    concepts_title="What Fast-Track Innovation Really Means",
     concepts=[
-        "A human-centred process, accelerated — Design Thinking stays about real people and their needs; generative AI just makes each stage faster, so you spend more time with users and on decisions.",
-        "A drafting and analysis partner — you describe a design task in words and the assistant returns a usable first draft (a research plan, an empathy map, ideas, a prototype, a test plan, a pitch) in seconds, which you then refine.",
-        "Across all five stages — the same skill applies to Empathise, Define, Ideate, Prototype and Test, and on into story-telling and delivery; AI helps at every stage, not just one.",
-        "Prompt, review, own — the workflow is always the same: give a structured prompt, review and correct the draft, validate it with real people, and take ownership. The AI never decides.",
+        "Three disciplines, one loop — Design Thinking finds the right problem, Lean validates the solution is worth building, and Agile builds it right. Most teams reach for Agile first and optimise the wrong thing faster.",
+        "Cases over theory — you diagnose twelve real organisations, from Airbnb's rescue to Boeing's 737 MAX, and extract the pattern that transfers to your own work.",
+        "AI as an accelerator, not an oracle — generative AI compresses research synthesis, idea volume and prototype drafting from weeks to minutes; empathy, judgement and validation stay human.",
+        "Evidence over slideware — buy-in for innovation is earned with a small validated win and a metric that changes a decision, not with a deck.",
     ],
-    framework_title="The AI-Accelerated Design Thinking Loop",
+    framework_title="The Innovation Operating System",
     framework=[
-        ("Empathise", "Understand the people you design for — AI drafts research plans and interview guides and runs sentiment analysis, so you learn faster from real users."),
-        ("Define", "Frame the right problem — AI clusters insights into themes and helps craft a sharp point-of-view and How-Might-We questions."),
-        ("Ideate", "Generate many ideas — AI is a tireless brainstorming partner, produces concept visuals, and helps score and select ideas."),
-        ("Prototype", "Make ideas tangible — AI turns a concept into a storyboard, wireframe or service blueprint in minutes, without design skills."),
-        ("Test", "Learn from real users — AI plans usability tests, generates A/B variations, and analyses feedback so you iterate on evidence, then story-tell and deliver."),
+        ("Design Thinking", "Explore the problem space with empathy — understand the people, reframe the brief, and find the problem worth solving."),
+        ("Lean", "Validate cheaply before you build — turn a belief into a hypothesis and a test that could disprove it."),
+        ("Agile", "Build it right, incrementally — decompose into stories, deliver in sprints, and inspect and adapt every iteration."),
+        ("Generative AI", "Compress the expensive parts — synthesise research, multiply ideas, draft prototypes, stories and test plans in minutes."),
+        ("Scaling", "Change the operating system — autonomy, sensemaking, systems thinking and metrics that drive real decisions."),
     ],
     statement=dict(
-        headline="Generative AI gives a design team a fast first draft of almost every research, ideation, prototyping, testing and storytelling task — the craft is prompting well, reviewing with judgement, and keeping real people and every decision human.",
-        body="This course is hands-on across two days: you take one human-centred challenge — redesigning the patient experience at Meridian Community Health, a fictional neighbourhood clinic — through the entire Design Thinking process and beyond, building a connected 'Meridian Design Thinking Playbook' from toolkit and challenge brief, through empathy research, problem framing, ideation, prototyping and testing, to a compelling pitch, an AI-accelerated design sprint plan and an embedding plan, using ChatGPT, Claude, Gemini and AI image and prototyping tools.",
-        kicker="THE DESIGN-THINKING RULE",
+        headline="Teams reach for Agile because it feels productive — and end up building the wrong thing right. The discipline that saves a business is finding the right problem first, then proving it cheaply.",
+        body="This course is case-study driven: across two days you work through twelve real organisations — Airbnb, Netflix, GE, IDEO, Spotify, DBS Bank, Boeing and more — diagnosing what actually drove the innovation, then rebuilding the method for your own organisation using the Design Thinking Studio and Padlet Classroom Board, with generative AI as a research synthesiser, idea multiplier and drafting partner.",
+        kicker="THE INNOVATION RULE",
     ),
     pillars_title="What You'll Build",
     pillars=[
-        ("An AI design-thinking toolkit", ["ChatGPT, Claude, Gemini and an image tool set up", "A reusable design-prompt library", "A responsible, human-in-the-loop checklist"]),
-        ("A framed, understood problem", ["A framed challenge and AI-value opportunity map", "Empathy research, sentiment analysis and an empathy map", "Personas, a point-of-view and How-Might-We questions"]),
-        ("Ideas made tangible", ["A generated, scored and selected set of ideas", "Concept visuals of the strongest ideas", "A storyboard, wireframe and service blueprint"]),
-        ("Tested, told and delivered", ["A usability test plan, A/B variations and feedback analysis", "A compelling story, pitch and executive summary", "An AI-accelerated design-sprint plan, success metrics and an assembled playbook"]),
+        ("A diagnosis you can defend", ["The three disciplines separated on a real case", "A position statement backed by evidence", "The trap named: building the wrong thing right"]),
+        ("A framed, ideated problem", ["A reframed challenge and How-Might-We questions", "Personas and an empathy map from real signals", "Idea volume, then judgement — and a prototype"]),
+        ("A delivery plan", ["Ideas decomposed into epics, features and stories", "A validated backlog from a dual-track sprint", "AI-drafted stories the team still owns"]),
+        ("A scaling strategy", ["A hypothesis with the metric that would disprove it", "A systems view of second-order consequences", "Innovation KPIs that change an actual decision"]),
     ],
     arc_title="How Every Lab Works",
     arc=[
-        "The trainer demonstrates the AI technique on the shared Meridian clinic example.",
-        "You run it yourself in ChatGPT, Claude, Gemini or your image tool using the supplied Meridian challenge brief and inputs.",
-        "You verify the result against the lab's explicit 'Test it' check.",
-        "You review and refine — correct the draft, fix any invented detail, and validate against real people — until it meets the standard.",
-        "You save the reviewed output and the prompt — each becomes the next section of your Meridian Design Thinking Playbook.",
+        "Read the real case — what the organisation faced, and what it actually did.",
+        "Diagnose it with your group on the Padlet Classroom Board or in the Design Thinking Studio.",
+        "Use generative AI to stress-test your position — ask it to argue the opposite case.",
+        "Discuss the framed questions as a class, then post your group's one-sentence recommendation.",
+        "Verify against the lab's 'Test it' check, then read the debrief to see what the case should have surfaced.",
     ],
 )
 
@@ -209,114 +210,119 @@ COURSE_OVERVIEW = dict(
 LG_INTRO = (
     "This Learner Guide accompanies the Generative AI for Design Thinking (C924) course, conducted by "
     "Tertiary Infotech Academy Pte Ltd. It carries the full detail of all 12 hands-on labs, in the order you "
-    "will run them across the two days, together with the concepts each lab depends on."
+    "will run them across the two days, together with the case studies and concepts each lab depends on."
 )
 LG_INTRO2 = (
-    "The labs build a single, connected deliverable — the Meridian Design Thinking Playbook, for a fictional "
-    "neighbourhood clinic called Meridian Community Health that wants to redesign its frustrating patient "
-    "experience. You start in Lab 1 by setting up ChatGPT, Claude, Gemini and an AI image tool as a "
-    "design-thinking toolkit, then in every lab you take the challenge one stage further: writing effective "
-    "design prompts and a responsible-AI checklist, mapping the AI-accelerated process and framing the "
-    "challenge, running Empathise (AI research, sentiment analysis, an empathy map and personas) and Define "
-    "(clustering, a point-of-view and How-Might-We questions), Ideate (generate at scale, score, select and "
-    "visualise), Prototype (storyboard, wireframe, service blueprint) and Test (usability plan, A/B, feedback "
-    "analysis and iteration), and finally crafting a compelling story and pitch, running an AI-accelerated "
-    "design sprint and assembling and presenting the playbook. A Meridian challenge brief with sample inputs "
-    "(patient reviews, survey responses and usability feedback) is supplied in labs/reference-pack/; you may "
-    "substitute your own non-confidential challenge wherever you prefer."
+    "The course is built on twelve real case studies rather than abstract theory. Day 1 establishes the "
+    "foundations — how Design Thinking, Lean and Agile fit together, and where generative AI genuinely helps — "
+    "through Airbnb, Netflix and a hard look at what AI can and cannot do, then moves into problem framing and "
+    "ideation with GE, IDEO and a rapid AI prototyping sprint. Day 2 turns to delivery and scale: Spotify's "
+    "much-copied model read honestly, converting ideas into an agile backlog with GenAI, a dual-track sprint "
+    "simulation, then DBS Bank on scaling to 25,000 people, Boeing's 737 MAX on systems thinking, and finally "
+    "designing innovation metrics that actually change a decision. Every lab runs in the browser using the "
+    "Design Thinking Studio and Padlet Classroom Board at alfredang.github.io — there is nothing to install."
 )
 LG_SETUP = dict(
     needs=[
-        "A laptop (Windows or Mac) with a modern web browser (Chrome, Edge, Safari or Firefox) and a reliable internet connection — every generative feature runs in the cloud.",
-        "Access to at least one, ideally all three, generative AI assistants: ChatGPT (chat.openai.com), Claude (claude.ai) and Gemini (gemini.google.com). A free account for each is enough to follow the labs; the trainer will confirm what is available.",
-        "Access to an AI image tool for the concept visuals and wireframes in the Ideate and Prototype labs — the image generation built into ChatGPT, Gemini or Microsoft Copilot / Designer is enough; a dedicated tool (Adobe Firefly, Leonardo.Ai) also works.",
-        "A signed-in account for each tool you will use, tested before Lab 1 with a simple 'hello' prompt so you know it responds.",
-        "A place to keep your work — a documents folder or note-taking app — to save each reviewed AI output and prompt as a section of your Meridian Design Thinking Playbook.",
-        "The supplied Meridian challenge brief and sample inputs (patient reviews, survey responses and usability feedback) in labs/reference-pack/ — or a few notes and sample inputs from your own non-confidential challenge to use instead.",
+        "A laptop (Windows or Mac) with a modern web browser (Chrome, Edge, Safari or Firefox) and a reliable internet connection — every ed-tool runs in the browser.",
+        "Access to the course ed-tools at https://alfredang.github.io/ — the Design Thinking Studio and the Padlet Classroom Board. No account or installation is required; you join with the classroom or workspace code the trainer shares.",
+        "Access to at least one generative AI assistant — ChatGPT (chat.openai.com), Claude (claude.ai), Google Gemini (gemini.google.com) or Microsoft Copilot. A free account is enough for every lab.",
+        "A group of three to five people. Every lab is run and debriefed as a group, and the discussion questions are the point, not a side activity.",
+        "A real, non-confidential innovation challenge from your own organisation to test the transfer questions against at the end of each lab.",
+        "Somewhere to keep your work — the ed-tool boards persist, but export or screenshot each board so your outputs survive the course.",
     ],
-    verify_text="Before Lab 1, confirm you can open and sign in to at least one assistant and one image tool, send a simple prompt and get a reply, and that you have the Meridian challenge brief to hand. If anything is missing, tell the trainer.",
-    verify_code="Open chat.openai.com (ChatGPT) · claude.ai (Claude) · gemini.google.com (Gemini)  ·  sign in  ·  send \"Hello, are you ready to help me with a design thinking project?\"  ·  confirm a reply  ·  run one test image in your image tool",
+    verify_text="Before Lab 1, confirm you can open the Design Thinking Studio and the Padlet Classroom Board in your browser, join with the code the trainer shares, and send one prompt to your AI assistant. If anything is blocked by your corporate network, tell the trainer.",
+    verify_code="Open https://alfredang.github.io/designthinking/  ->  Join Workspace  ->  enter the code and your display name  ->  open https://alfredang.github.io/padlet/  ->  join the classroom  ->  post a test note  ->  send \"hello\" to your AI assistant and confirm a reply",
     conventions=[
-        "Placeholders such as <YOUR CHALLENGE>, <PASTE REVIEWS> or <USER GROUP> are replaced with your own values before you send a prompt.",
-        "Prompts to paste into ChatGPT, Claude or Gemini are shown in the 'Prompt to use' blocks — adapt the bracketed parts to your own challenge.",
-        "Where a lab says 'any assistant', use whichever of the three you prefer; a few labs ask you to compare the same prompt across two tools or to use an image tool.",
-        "Every lab ends with a 'Test it' step — an explicit check that the reviewed output meets the standard before you move on.",
-        "Keep every reviewed output and prompt in one project folder (Meridian-Design-Thinking-Playbook) so your playbook stays together and consistent.",
+        "Each lab opens with the real Case and a Scenario placing you inside a comparable organisation — read both before you start posting.",
+        "Steps marked 'DISCUSS' are group discussion questions. They carry as much of the learning as the hands-on steps; do not skip them for time.",
+        "Placeholders such as <USER>, <NEED> and <INSIGHT> are replaced with your own values before you use a template.",
+        "Every lab ends with a 'Test it' step — an explicit check that your output meets the standard before you move on — followed by a Debrief showing what the case should have surfaced.",
+        "Export or screenshot each completed board, so the outputs of the later labs can build on the earlier ones.",
     ],
 )
 LAB_NOTE = (
-    "Use only challenges, data and notes you are authorised to use. Do not paste confidential customer data, "
-    "personal information, patient records, credentials or proprietary material into a public AI assistant. Use "
-    "the supplied Meridian challenge brief rather than real client material, treat every AI output — including "
-    "AI-generated personas and insights — as a first draft to be reviewed and validated with real people, and "
-    "be transparent about what was AI-assisted before it informs a real design decision."
+    "Use only examples, data and notes you are authorised to use. The case studies are drawn from published "
+    "accounts; when you transfer them to your own organisation, keep the example non-confidential — do not post "
+    "customer data, personal information or commercially sensitive material onto a shared classroom board. "
+    "Treat every AI output as a first draft: a generated persona, insight or user story is a starting point to "
+    "be checked against real user evidence and owned by the team, never a decision in itself."
 )
 LG_WRAPUP = dict(
     title="Wrap-Up",
-    intro="You have taken one human-centred challenge — the Meridian clinic patient experience — through the entire Design Thinking process across two days, from setting up an AI toolkit to a tested concept, a compelling pitch and an embedding plan, using ChatGPT, Claude, Gemini and AI image and prototyping tools as a drafting and analysis partner while keeping real people and every decision human.",
+    intro="Across two days and twelve real case studies you have assembled an innovation operating system — Design Thinking to find the right problem, Lean to validate it cheaply, Agile to build it right, and generative AI to compress the expensive parts of the loop without displacing human judgement.",
     sections=[
         dict(title="What you built", bullets=[
-            "An AI design-thinking toolkit — ChatGPT, Claude, Gemini and an image tool set up, a reusable design-prompt library, and a responsible, human-in-the-loop checklist.",
-            "A framed and understood problem — a framed challenge and AI-value opportunity map, empathy research with sentiment analysis, an empathy map, personas, a point-of-view statement and How-Might-We questions.",
-            "Ideas made tangible — a generated, scored and selected set of ideas, concept visuals of the strongest, and a storyboard, wireframe and service blueprint.",
-            "Tested, told and delivered work — a usability test plan with A/B variations and feedback analysis, a compelling story and pitch, an AI-accelerated design-sprint plan, and success metrics for AI-supported design thinking.",
-            "One connected Meridian Design Thinking Playbook that carries the whole challenge, stage by stage.",
+            "A defensible diagnosis — the three disciplines separated on real cases, and the trap of building the wrong thing right named out loud.",
+            "A framed and ideated problem — a reframed challenge, How-Might-We questions, personas and an empathy map, idea volume converged to a testable concept, and a rapid prototype.",
+            "A delivery plan — ideas decomposed into epics, features and user stories, a validated backlog from a dual-track sprint, and AI-drafted artefacts the team still owns.",
+            "A scaling strategy — a hypothesis with the metric that would disprove it, a systems view of second-order consequences, and innovation KPIs that change an actual decision.",
+            "A transferable pattern from each of the twelve organisations, tested against a real challenge of your own.",
         ]),
         dict(title="What to do next", bullets=[
-            "Rebuild the playbook for a real, non-confidential challenge of your own using the same prompts and templates.",
-            "Introduce your saved design-prompt library to your team so everyone runs empathy, ideation and testing the same way.",
-            "Keep your responsible-AI checklist visible at every stage — protect data, check for bias, and validate every AI insight and idea with real users.",
-            "Always keep people and judgement in the loop: the AI drafts and analyses, but real users and the team own every insight, idea and decision.",
+            "Run one discovery action on your real challenge before the next build decision — the Airbnb lesson is that the insight is rarely on the screen.",
+            "Start a dual-track cadence: a continuous discovery track feeding a validated backlog, rather than discovery as a one-off workshop.",
+            "Replace one vanity metric with a measure that would actually change a decision, and agree in advance what result would stop the work.",
+            "Introduce the AI prompts you used here to your team as a shared library, with the rule that every AI output is validated against real user evidence.",
+            "Take the systems view before scaling anything: name the second-order consequence you are least comfortable with, and design the feedback loop that would catch it.",
         ]),
     ],
 )
 LG_NEXT_STEPS = [
-    "First pass: complete every lab yourself, following the steps and verifying each 'Test it' check.",
-    "Second pass: rerun the key labs on your own real, non-confidential challenge, from toolkit and framing to testing, storytelling and metrics.",
-    "Introduce your design-prompt library and responsible-AI checklist to your team so the practice sticks beyond the course.",
-    "Run a short AI-accelerated design sprint on a live challenge to put the whole process into practice at speed.",
+    "First pass: complete every lab with your group, including the DISCUSS questions and the debrief.",
+    "Second pass: rerun the framing, ideation and metrics labs against a real, non-confidential challenge from your own organisation.",
+    "Introduce the Design Thinking Studio and the classroom board to your team so discovery is run the same way across projects.",
+    "Review each lab's case and debrief in this guide, and re-create the boards for your own innovation challenge.",
 ]
 LG_GLOSSARY = [
-    ("Design Thinking", "A human-centred, iterative approach to solving problems by understanding people, framing the right problem, generating ideas, prototyping and testing with real users."),
-    ("Empathise", "The first Design Thinking stage — deeply understanding the people you design for through research, observation and interviews rather than assumptions."),
-    ("Define", "The second stage — synthesising research into a single, sharp, human-centred problem statement so you solve the right problem."),
-    ("Ideate", "The third stage — generating a wide range of ideas before narrowing to the strongest ones to prototype."),
-    ("Prototype", "The fourth stage — making ideas tangible cheaply (a storyboard, wireframe or mock flow) so they can be tested and learned from."),
-    ("Test", "The fifth stage — putting prototypes in front of real users, learning what works, and iterating on the evidence."),
-    ("Double diamond", "A model of the design process as two diamonds — exploring then framing the problem (Empathise, Define), then exploring then delivering the solution (Ideate, Prototype, Test)."),
-    ("Human-centred design", "Designing from a deep understanding of real people's needs, contexts and emotions, keeping users at the centre of every decision."),
-    ("Empathy map", "A canvas capturing what a user says, thinks, does and feels, used to build shared understanding from research."),
-    ("Persona", "A believable, research-based profile of a representative user group — their goals, needs, frustrations and context — used to keep design human-centred."),
-    ("User research", "Gathering understanding of users through interviews, observation, surveys and reviews; AI helps plan it, draft questions and summarise findings."),
-    ("Sentiment analysis", "Using AI to classify the sentiment and emotion in a large set of reviews, comments or responses, surfacing what people love and what frustrates them at scale."),
-    ("Affinity clustering", "Grouping many raw research notes into themes and patterns so the recurring needs and pain points emerge from the noise; AI can draft the clusters."),
-    ("Theme extraction", "Identifying and naming the recurring topics across a body of research or feedback."),
-    ("Point-of-view (POV) statement", "A sharp, human-centred problem framing combining a user, their need and an insight, that guides ideation."),
-    ("How-Might-We (HMW)", "Short, open questions generated from the point-of-view that reframe a problem as an opportunity and open up the solution space for ideation."),
-    ("Brainstorming / ideation", "Generating many diverse ideas without early judgement; a generative AI assistant is a tireless partner for producing and remixing ideas in quantity."),
-    ("Co-creation", "Generating ideas together — here, a human and an AI building on each other's suggestions and taking different perspectives."),
-    ("Idea scoring", "Ranking ideas against criteria such as impact, effort and desirability to decide which to prototype; AI can draft the scoring, the team decides."),
-    ("Concept visual", "A quick AI-generated image that makes an idea concrete enough for people to react to."),
-    ("Storyboard", "A sequence of simple frames showing how a user experiences a solution step by step, used as an early prototype."),
-    ("Wireframe", "A low-fidelity layout of a screen or interface showing structure and content without final visual design; AI and low-code tools can generate one fast."),
-    ("Low-code / no-code prototyping", "Building a working or clickable-looking prototype with little or no programming, letting non-designers test ideas quickly."),
-    ("Service blueprint", "A map of a service experience showing the user journey plus the behind-the-scenes steps and systems that support each moment."),
-    ("Usability testing", "Observing real users attempting tasks with a prototype to find what works and what confuses them."),
-    ("A/B testing", "Comparing two variations of a design with users to see which performs better against a goal."),
-    ("Outcome prediction", "Using AI to estimate the likely result of a design change from feedback and data, as a signal to guide (not replace) real testing."),
-    ("Design sprint", "A time-boxed process (classically five days) that runs a challenge from mapping and sketching through prototyping to testing; AI accelerates each step."),
-    ("Storytelling / pitch", "Turning research, a framed problem and a tested solution into a clear, human narrative and a concise pitch that leads with the user and the impact."),
-    ("Executive summary", "A short, hype-free summary for decision-makers: the challenge, the insight, the concept, the evidence and the recommended next step."),
-    ("Generative AI assistant", "A general-purpose chat tool (ChatGPT, Claude, Gemini) that generates text drafts and analysis from a prompt."),
-    ("AI image tool", "A tool that generates images from a text prompt (built into ChatGPT, Gemini or Copilot, or a dedicated tool like Adobe Firefly or Leonardo.Ai), used here for concept visuals and wireframes."),
-    ("Prompt", "The instruction you give the assistant; a structured prompt with role, context, task, format and constraints produces a far better draft than a vague one."),
-    ("Prompt library", "A saved, reusable set of prompt templates for the recurring design-thinking tasks, shared across the team."),
-    ("Human-in-the-loop", "Keeping a person responsible for reviewing, correcting and approving every AI output, and validating it with real users, before it is used."),
+    ("Design Thinking", "A human-centred, iterative approach to innovation that explores the problem space with empathy before committing to a solution."),
+    ("Lean", "An approach that validates whether a solution is worth building through cheap, fast experiments before significant investment."),
+    ("Agile", "An iterative delivery approach focused on responding to change and shipping working increments — building the thing right."),
+    ("Double Diamond", "A model of the design process as two linked diamonds — Discover and Define (the problem), then Develop and Deliver (the solution) — alternating divergent and convergent thinking."),
+    ("Empathise", "The first stage — understanding the people you design for through observation, engagement and immersion rather than assumptions."),
+    ("Define", "The second stage — synthesising research into a single, sharp, actionable problem statement."),
+    ("Ideate", "The third stage — generating a wide variety and quantity of ideas before narrowing to the strongest."),
+    ("Prototype", "The fourth stage — building to think: low-resolution, quick and cheap artefacts that make an idea experienceable and testable."),
+    ("Test", "The fifth stage — putting prototypes in front of real users and iterating on the evidence."),
+    ("Point of View (POV) statement", "A problem framing in the form [User] needs [need] because [insight], turning raw research into a designable problem."),
+    ("How Might We (HMW)", "An open question generated from the POV that reframes a problem as an opportunity — neither too broad nor too narrow."),
+    ("Persona", "A research-based profile of a target user — goals, pain points, behaviours and context — used to keep innovation human-centred."),
+    ("Empathy Map", "A canvas capturing what a user Says, Thinks, Does and Feels, plus Pains and Gains, used to expose contradictions."),
+    ("Crazy 8s", "A timed ideation technique — eight ideas sketched in eight minutes — used to force volume past the obvious first answers."),
+    ("Brainwrite", "Silent, written idea generation where participants build on each other's written ideas, avoiding the loudest-voice effect."),
+    ("Worst Possible Idea", "An ideation technique that deliberately generates bad ideas to lower the stakes and surface the assumptions behind good ones."),
+    ("SCAMPER", "An idea-prompting checklist — Substitute, Combine, Adapt, Modify, Put to another use, Eliminate, Reverse."),
+    ("Minimum Viable Product (MVP)", "The smallest version of a solution that delivers value and produces validated learning."),
+    ("Being Agile vs doing Agile", "Being Agile is the mindset of responding to change; doing Agile is running the ceremonies. Organisations need both."),
+    ("Scrum", "An empirical agile framework built on transparency, inspection and adaptation, delivering value in short sprints."),
+    ("Product Owner", "The Scrum role that owns the 'what' — the product backlog, its ordering and the value delivered."),
+    ("Scrum Master", "The Scrum role that enables the process, removes impediments and coaches the team."),
+    ("Epic / Feature / User Story / Task", "The decomposition of an idea into progressively smaller units of deliverable work."),
+    ("User story", "A unit of work expressed from the user's perspective — the three C's: Card, Conversation, Confirmation."),
+    ("Acceptance criteria", "The conditions a user story must satisfy to be considered complete."),
+    ("Story points", "A relative estimate of size and complexity — not duration — used to forecast delivery."),
+    ("Velocity", "The rate of story points completed per sprint, measured only on fully 'done, done' stories."),
+    ("Product backlog", "The ordered list of everything that might be needed in the product, continuously refined."),
+    ("Dual-track agile", "Running a continuous discovery track (Design Thinking) beside a delivery track (Scrum sprints), feeding a validated backlog."),
+    ("Hills", "A statement of intended user outcome — who, what and the measurable difference — used to align a team before backlog decomposition."),
+    ("Hypothesis-Driven Development", "Framing a change as a belief plus the metric that would prove or disprove it, so a result can stop the work."),
+    ("Sensemaking", "Turning ambiguous, conflicting signals into a shared narrative the organisation can act on."),
+    ("Systems thinking", "Seeing interconnectedness, synthesis, emergence, feedback loops and causality — the whole rather than the parts."),
+    ("Second-order consequence", "The downstream effect of a change that the immediate metric does not capture."),
+    ("Innovation metrics", "Measures spanning customer, business and societal value that must drive an actual decision, not merely report activity."),
+    ("Generative AI", "AI that produces new content — text, images, code — from a prompt; here a research synthesiser, idea multiplier and drafting partner."),
+    ("Prompt", "The instruction given to an AI assistant; a structured prompt with role, context, task, format and constraints produces a far better draft."),
+    ("Human-in-the-loop", "Keeping a person responsible for reviewing, correcting and approving every AI output before it is used."),
     ("Hallucination", "A confident but false or invented statement from an AI, which is why every output must be fact-checked and validated."),
-    ("Responsible AI use", "Using AI safely and ethically — protecting personal data, checking for bias and fairness, validating with real people, and being transparent about AI assistance."),
 ]
 
 # ------------------------------------------------------------------ version history
 VERSION_HISTORY = [
-    ("1.0", VERSION_DATE, "Initial release — C924 Generative AI for Design Thinking courseware.", TRAINER),
+    ("1.0", "27 July 2026", "Initial release — C924 Generative AI for Design Thinking courseware.", TRAINER),
+    ("2.0", VERSION_DATE,
+     "Course content rebuilt from the approved Fast-Track Innovations with Agile Design Thinking and Generative "
+     "AI master courseware and re-expressed to the Tertiary Infotech commercial short-course standard: four "
+     "topics (foundations of Design Thinking, Lean and Agile with generative AI; problem framing and ideation; "
+     "agile development and AI for rapid delivery; scaling and sustaining innovation), twelve case-study driven "
+     "labs on the browser-based ed-tools, and four learning outcomes.", TRAINER),
 ]

@@ -1,100 +1,184 @@
-"""
-Domain 4 — Test, Story-tell and Deliver with AI. Labs 10-12.
+"""Topic 4 — Scaling and Sustaining Innovations with Agile Design Thinking and Generative AI. Labs 10-12.
 
-Lab 10 runs the Test stage — a usability test plan, A/B variations and AI
-feedback analysis — and decides what to iterate. Lab 11 crafts a compelling
-story, pitch and executive summary from the whole project. Lab 12 runs an
-AI-accelerated design sprint plan, defines success metrics, plans how to embed
-AI-supported Design Thinking, and assembles and presents the Meridian Design
-Thinking Playbook — the end-to-end deliverable the course set out to build.
+Case-study driven. Every lab uses the course ed-tools:
+  Design Thinking Studio — https://alfredang.github.io/designthinking/
+  Padlet Classroom Board — https://alfredang.github.io/padlet/
 """
-
-PROJECT_NOTE = (
- "BUILDING BLOCK — what you create in this lab becomes part of your Meridian Design Thinking Playbook, "
- "the connected project you assemble across all 12 labs."
-)
 
 DOMAIN4 = [
- dict(
- num=10, topic=4,
- title="Test Ideas, Gather Feedback and Iterate with AI",
- objective="Run the Test stage with AI: draft a usability test plan and tasks for your prototype, generate A/B variations to compare, use AI to analyse feedback and predict likely outcomes as a signal, and decide what to iterate and which stage to loop back to.",
- desc="Testing is where assumptions meet reality. In this lab you use AI to plan and learn from testing your "
- "Meridian prototype. You first draft a usability test plan focused on your riskiest assumption from Lab 9: what "
- "you want to learn, the tasks you will ask patients to attempt, and what to observe. You then generate two A/B "
- "variations of your key touchpoint so you have a real comparison. Next you use AI to analyse feedback — either "
- "the supplied sample usability feedback or notes from a quick peer test in the room — surfacing patterns, "
- "severity and what to fix, and asking the AI to predict likely outcomes as a signal, never a substitute for "
- "real testing. Finally you decide what to iterate, closing the loop back toward Empathise or Ideate — Design "
- "Thinking is iterative, not a straight line. " + PROJECT_NOTE,
- build="A usability test plan (learning goal, tasks, what to observe) for your prototype, two A/B variations of a key touchpoint, an AI analysis of usability feedback (patterns, severity, ranked fixes) with a clearly-labelled prediction signal, and a prioritised iteration list naming the stage to loop back to.",
- services="ChatGPT / Claude / Gemini for the test plan and analysis, an image or text tool for A/B variations, the supplied sample usability feedback (labs/reference-pack/), a usability-test structure, a feedback-analysis prompt",
- steps=[
- ("Draft the usability test plan. Focus it on the riskiest assumption from Lab 9. Paste the prompt below.",
-  "You are a usability researcher. We are testing this prototype: <DESCRIBE YOUR PROTOTYPE>. Our riskiest assumption is: <PASTE YOUR RISKIEST ASSUMPTION>. Draft a lightweight usability test plan: the single learning goal, 3-4 realistic tasks to ask patients to attempt, what to observe for each (success, hesitation, errors, quotes), and 3 short post-task questions. Keep it runnable with 5 patients in a clinic waiting room."),
- ("Create A/B variations to compare. Generate two versions of your key touchpoint so the test has a real choice. Paste the prompt below (or produce two wireframe images).",
-  "Create two variations, A and B, of our clinic <TOUCHPOINT, e.g. waiting-time display>, differing in one clear way (for example: A shows an exact estimated minutes figure; B shows a simple position-in-queue and a calm status message). For each, describe the layout and the single hypothesis it tests. Then say what result would make us prefer A over B, or B over A."),
- ("Analyse feedback with AI. Use the supplied sample usability feedback (labs/reference-pack/meridian-usability-feedback.md), or run a 5-minute peer test in the room and use those notes. Paste it into the prompt below.",
-  "Analyse this usability test feedback for our clinic prototype: <PASTE THE FEEDBACK OR YOUR PEER-TEST NOTES>. Give me: (1) the main patterns across participants, (2) each usability issue with a severity (blocker / major / minor) and the evidence, (3) what worked well, and (4) the top 3 changes to make next, ranked. Be honest where the sample is too small to conclude."),
- ("Ask for an outcome-prediction signal — and treat it as a signal only. Prompt the AI to predict which variation and which fix would most improve patient experience, and note explicitly that this must be confirmed with real testing.",
-  "Based on the feedback and our two variations, predict which variation is likely to work better for our patients and which single change would most improve the experience, with your reasoning and confidence. Remind me clearly that this is a prediction to validate with real patients, not a conclusion."),
- ("Sanity-check against real people, then decide what to iterate. Confirm the AI's severity ratings and prediction match what a real patient would feel, then write the prioritised changes you would make and note which stage you would loop back to (often Empathise or Ideate).", ""),
- ("Save the test plan, A/B variations, feedback analysis, prediction signal and iteration list as the Test section of your playbook. Note one line on what you would change first and why.", ""),
- ],
- test="You have a focused usability test plan, two A/B variations of a key touchpoint with a clear hypothesis each, an AI analysis of feedback (patterns, severity, ranked fixes) with a clearly-labelled prediction signal you sanity-checked, and a prioritised iteration list naming the stage to loop back to — all saved as the Test section of your playbook.",
- ),
- dict(
- num=11, topic=4,
- title="Craft a Compelling Story and Pitch with AI",
- objective="Use AI to turn the whole project into a compelling, human narrative and a concise pitch: a story arc that leads with the patient and the insight, a short pitch deck outline, and an executive summary for clinic leadership — all honest and free of hype.",
- desc="A tested concept only creates change if the story does. In this lab you use AI to turn the arc of your "
- "Meridian project — the patient, the frustration, the insight, the concept and what testing showed — into a "
- "clear, human narrative that leads with the user and the impact rather than the process. You draft a short "
- "story arc, then a concise pitch deck outline (problem, insight, concept, evidence, ask), then a one-page "
- "executive summary for clinic leadership. Throughout you keep the AI honest: it drafts and structures, but you "
- "insist on plain language, real evidence from your testing, and a clear statement of what still needs "
- "validating — a pitch that over-claims destroys the trust the whole project depends on. " + PROJECT_NOTE,
- build="A compelling story arc of the Meridian project (patient → frustration → insight → concept → evidence), a concise pitch deck outline for clinic leadership, and a one-page executive summary that is clear, honest and free of hype.",
- services="ChatGPT / Claude / Gemini for the narrative, pitch and summary, your saved sections from Labs 1-10, a story-arc structure, a pitch-deck outline, your Lab 2 executive-summary template",
- steps=[
- ("Draft the story arc. Ask the assistant to turn your project into a human narrative. Paste the prompt below (paste your key outputs where shown).",
-  "You are a design storyteller. Here is the arc of our Meridian clinic project — the patient, the frustration, the insight we found, the concept we chose, and what testing showed: <PASTE YOUR KEY OUTPUTS>. Turn it into a compelling 5-beat story that leads with a real patient and their frustration, reveals the insight, introduces the concept, and shows the evidence. Keep it human, concrete and free of jargon. End on the change it would make to a patient's visit."),
- ("Build the pitch outline. Ask the assistant for a concise pitch deck structure aimed at clinic leadership. Paste the prompt below.",
-  "Draft a concise pitch deck outline (6-8 slides) for clinic leadership to fund a small pilot of our concept. For each slide: a headline and one line of content. Cover the problem, the patient insight, the concept, what testing showed, the cost/effort, the ask, and how we'll measure success. Front-load the problem, insight and ask so the first two minutes land."),
- ("Sharpen the narrative yourself. Edit the story and pitch so every claim is backed by your real research and testing, cut anything that over-claims, and make sure a busy clinic manager gets the point in the first two minutes. This is your judgement, not the AI's.", ""),
- ("Write the executive summary. Using your Lab 2 executive-summary template, ask the assistant to draft a one-page summary for leadership. Paste the prompt below.",
-  "Write a one-page executive summary for clinic leadership about our Meridian design project: the challenge, what we learned about patients, the problem we framed, the concept we chose, what testing showed, and our recommended next step and how we will measure it. Keep it clear, honest, and free of hype. Note plainly what still needs validation with real patients."),
- ("Do a truth pass. Read the story, pitch and summary together and confirm every number and claim traces back to something you actually produced in Labs 1-10. Mark anything still to be validated rather than letting it read as done.", ""),
- ("Save the story arc, pitch outline and executive summary as the Story-tell section of your playbook. Note one line on the single sentence you would open the pitch with.", ""),
- ],
- test="You have a compelling 5-beat story arc that leads with a real patient and the insight, a concise pitch deck outline for leadership, and a one-page executive summary — all backed by your real research and testing, honest about what still needs validating, and saved as the Story-tell section of your playbook.",
- ),
- dict(
- num=12, topic=4,
- title="Run an AI-Accelerated Design Sprint, Measure Success and Assemble the Playbook",
- objective="Plan how to run the whole process as a fast AI-accelerated design sprint, define success metrics for AI-supported Design Thinking, plan how to embed the practice and its responsible-AI guardrails, and assemble and present the complete Meridian Design Thinking Playbook.",
- desc="The final lab turns the work into a repeatable, fast practice and a finished deliverable. First you use AI "
- "to design an AI-accelerated design sprint — a time-boxed plan that compresses the five stages into a few days, "
- "naming where AI accelerates each step — so the team can rerun the whole process at speed on the next "
- "challenge. Then you define metrics that show whether AI-supported Design Thinking is working: process "
- "(time-to-insight, ideas tested), quality (how grounded the work is in real users) and outcome (the "
- "patient-experience measures you set in Lab 3). You plan how to embed the practice and its responsible-AI "
- "guardrails — a reusable prompt library and the human-in-the-loop checklist — into how Meridian works. "
- "Finally you assemble the whole playbook into one clean, presented document with your executive summary at the "
- "front. " + PROJECT_NOTE,
- build="An AI-accelerated design-sprint plan (a time-boxed schedule with AI's role at each step), a set of success metrics (process, quality, outcome) matched to your Lab 3 measures, an embedding plan with a reusable prompt library and responsible-AI guardrails, and the complete, assembled and presented Meridian Design Thinking Playbook.",
- services="ChatGPT / Claude / Gemini for the sprint plan, metrics, embedding plan and assembly, your saved sections from Labs 1-11, a design-sprint structure, a metrics framework (process / quality / outcome), your prompt library and responsible-AI checklist",
- steps=[
- ("Design an AI-accelerated design sprint. Ask the assistant to compress the whole process into a fast, time-boxed sprint plan. Paste the prompt below.",
-  "You are a design sprint facilitator. Design a 4-day AI-accelerated design sprint that a small clinic team could run to take a new challenge from understanding to a tested concept. For each day: the goal, the Design Thinking stages covered, the key activities, and exactly where generative AI accelerates the work (and where a human must stay in control). Keep it realistic for a team of 3-4 with limited time."),
- ("Define success metrics. Ask the assistant to propose metrics for AI-supported Design Thinking on this challenge. Paste the prompt below.",
-  "For our AI-supported Design Thinking project to redesign the Meridian patient experience, propose a small set of success metrics across three types: PROCESS (e.g. time-to-insight, ideas generated and tested), QUALITY (e.g. how grounded the work is in real users, bias checks done), and OUTCOME (tie these to the success measures we set when framing the challenge in Lab 3). For each metric: what it measures, how to measure it simply, and a sensible target. Warn against any metric that could be gamed."),
- ("Choose your metrics and plan to embed the practice. Pick the handful you would actually track (the AI proposes, you decide, and the outcome metrics must match your Lab 3 measures), then ask the assistant to help make this a repeatable habit. Paste the prompt below.",
-  "Help me plan how Meridian's team can embed AI-supported Design Thinking into how they work. Cover: (1) a reusable prompt library — list the 6-8 core prompts from an empathy-to-delivery project worth saving as templates, (2) the responsible-AI guardrails to keep at every stage (data protection, bias checks, validating AI outputs with real people, transparency), and (3) three practical steps to make this a habit, not a one-off. Keep it realistic for a small, busy team."),
- ("Build your prompt library. Collect the best prompts you actually used across Labs 1-11 into one reusable library with marked slots, building on the library you started in Lab 2, so your team can rerun the whole process on the next challenge. Save it in your playbook.", ""),
- ("Assemble the playbook. Gather every saved section (toolkit and checklist, prompts, framing and opportunity map, Empathise, Define, Ideate, Prototype, Test, Story-tell, sprint plan, metrics and embedding) into one document in order, with your Lab 11 executive summary at the front. Do a final consistency pass so it reads as one connected story from challenge to tested solution, every AI output has been reviewed, and the responsible-AI guardrails are visible.", ""),
- ("Save the complete, assembled and presented Meridian Design Thinking Playbook — with the sprint plan, metrics, embedding plan, prompt library and executive summary. This is the end-to-end deliverable the course set out to build. Note one line on the first challenge you will apply this playbook to next.", ""),
- ],
- test="You have an AI-accelerated design-sprint plan, a small set of success metrics across process, quality and outcome (matched to your Lab 3 measures), an embedding plan with a reusable prompt library and responsible-AI guardrails, and the complete, assembled and presented Meridian Design Thinking Playbook with your executive summary at the front — the end-to-end deliverable the course set out to build.",
- ),
+    dict(
+        num=10,
+        topic=4,
+        title='DBS Bank — Scaling Innovation Across 25,000 People',
+        objective=('Develop strategies to proliferate design thinking across the organisation; drivers of organisational '
+ 'growth.'),
+        desc=('Learners analyse how a large regulated organisation actually scaled human-centred innovation, and '
+ 'build a realistic scaling plan that changes measurement, authority and leadership behaviour rather '
+ 'than merely running more training.'),
+        build=("A one-page scaling plan for the learner's own organisation covering the first 90 days, the metric "
+ 'that would change, and the leadership behaviour required.'),
+        services='Padlet Classroom Board, ChatGPT or Microsoft Copilot',
+        case=("Around 2014 DBS Bank set out to 'Make Banking Joyful' and to become a technology company delivering "
+ 'banking. Rather than launching an innovation lab and hoping it spread, DBS changed the operating '
+ 'system: it ran large-scale hackathons pairing bankers with start-ups, trained thousands of staff in '
+ 'customer journey thinking, moved the majority of its technology in-house from outsourced vendors, '
+ 'and adopted the discipline of measuring customer time saved — reporting tens of millions of customer '
+ 'hours eliminated from waiting and rework. Senior leaders were required to participate, not merely '
+ "sponsor. DBS was subsequently named the world's best bank by multiple international publications. "
+ 'The instructive part is not the awards but the mechanism: DBS changed what got measured, who had '
+ 'authority, and what leaders personally did — and let the culture follow.'),
+        scenario=('You have run one successful design thinking pilot in your department. Your director is impressed and '
+ "asks you to 'roll it out to the whole division' — 400 people — with no additional budget and no "
+ 'change to existing KPIs.'),
+        steps=[
+            ('Rejoin the Padlet classroom board, Activity 10 section.', ''),
+            ('Read the DBS case in the Learner Guide (Activity 10) with your group.', ''),
+            ('Post the three mechanisms DBS used that were NOT training.', ''),
+            (('For your own organisation, post one metric you would change and what behaviour that change would '
+ 'trigger.'), ''),
+            (("Ask ChatGPT: 'What are the most common failure modes when scaling design thinking in a large "
+ "regulated organisation?' Evaluate its list against the DBS case."), ''),
+            ('Draft your 90-day scaling plan: scope, metric, leadership behaviour, first team.', ''),
+            ("Post it and comment on another group's plan, naming the assumption most likely to break.", ''),
+            (("DISCUSS — DBS measured 'customer hours saved'. Why is that a more powerful scaling lever than "
+ 'counting how many staff attended training?'), ''),
+            (('DISCUSS — Your director offers no budget and no KPI change. What is the honest risk to the '
+ 'rollout, and how do you surface it professionally?'), ''),
+            (('DISCUSS — DBS required leaders to participate rather than sponsor. What is the practical '
+ 'difference, and which does your organisation do?'), ''),
+            (('DISCUSS — Which is harder to scale — the method, the mindset, or the authority to act on what '
+ 'you learn? Defend your ranking.'), ''),
+            (('DISCUSS — Where would GenAI genuinely accelerate a 400-person rollout, and where would it create '
+ 'the illusion of progress?'), ''),
+        ],
+        test=('Your plan changes at least one measurement and one authority, not just the training calendar, and '
+ 'its scope is small enough to be real.'),
+        debrief=('Training 400 people produces 400 people who know the vocabulary and cannot use it, unless three '
+ 'other things change: what gets measured, who is allowed to decide, and what senior leaders visibly '
+ "do. DBS's customer-hours-saved metric is instructive because it is a customer-value measure that the "
+ 'whole organisation could act on, unlike a training-completion count, which measures activity and '
+ 'changes nothing. The honest answer to the no-budget no-KPI-change instruction is that the rollout '
+ 'will produce awareness without behaviour — and the professional way to say so is to propose a '
+ 'smaller scope with a real metric attached rather than to accept an unachievable one. GenAI can '
+ 'genuinely help with scale here: producing training material, synthesising feedback from 400 people, '
+ 'spotting where teams are stuck. It cannot manufacture the authority that makes the method usable.'),
+    ),
+    dict(
+        num=11,
+        topic=4,
+        title='Boeing 737 MAX — Systems Thinking and the Cost of Local Optimisation',
+        objective='Systems thinking, feedback loops and causality; concept and principles of resource management.',
+        desc=('Learners map a real systemic failure using interconnectedness, feedback loops and causality, then '
+ 'apply the same mapping to an AI-driven innovation programme to identify where local optimisation is '
+ 'producing global risk.'),
+        build=("A causal loop map of the 737 MAX decision chain, and a systemic risk register for the learner's own "
+ 'AI-assisted programme.'),
+        services='Design Thinking Studio, Padlet Classroom Board, ChatGPT or Microsoft Copilot',
+        case=('Boeing needed a fast, cheap answer to the Airbus A320neo. Fitting larger engines to the existing 737 '
+ "airframe changed the aircraft's pitch behaviour, so Boeing added MCAS, software that automatically "
+ 'pushed the nose down. Each decision was locally rational: reuse the airframe to save cost and time; '
+ 'solve the aerodynamic consequence in software; keep the aircraft under the same type rating so '
+ 'airlines would not need expensive pilot simulator training; therefore minimise what pilots were told '
+ 'about MCAS. Two crashes killed 346 people and the fleet was grounded worldwide for around 20 months. '
+ 'No single decision was insane in isolation. The system of decisions — commercial pressure, a reused '
+ 'airframe, a software patch, and a training omission driven by the commercial goal — was lethal. This '
+ 'is what a reinforcing feedback loop with no effective balancing loop looks like in practice.'),
+        scenario=('Your organisation is under pressure to ship an AI-assisted feature before a competitor. Each team is '
+ 'optimising its own deliverable. You have been asked to review the programme for systemic risk.'),
+        steps=[
+            ('Open the Padlet classroom board, Activity 11 section.', ''),
+            ('Read the 737 MAX case in the Learner Guide (Activity 11).', ''),
+            (('On paper or in the workspace, draw the decision chain as a loop: each node is a decision, each '
+ "arrow is 'made necessary'."), ''),
+            ('Mark on your loop the single point where a balancing mechanism would have had the most leverage.', ''),
+            ('Post a photo or description of your loop to Padlet.', ''),
+            (('Now map YOUR AI-assisted programme the same way. Identify one reinforcing loop with no balancing '
+ 'counterpart.'), ''),
+            (('Ask ChatGPT to argue why your proposed balancing mechanism would be resisted, and prepare your '
+ 'response.'), ''),
+            (('Post your systemic risk register entry: the loop, the leverage point, the mechanism, and who has '
+ 'authority to trigger it.'), ''),
+            (('DISCUSS — Trace the chain: which decision made the next one seem necessary? Where could one '
+ 'balancing loop have broken it?'), ''),
+            (('DISCUSS — Every decision was locally rational. What does that tell you about relying on '
+ 'individual good judgement as a safety mechanism?'), ''),
+            (('DISCUSS — Who in the system had the information to see the whole picture, and what stopped that '
+ 'information from changing the outcome?'), ''),
+            (('DISCUSS — Apply the same analysis to an AI-driven innovation programme. Where does speed '
+ 'pressure create a comparable blind spot?'), ''),
+            (("DISCUSS — What is the systems-thinking equivalent of 'the scanner is too loud' — the local fix "
+ 'that hides the real problem?'), ''),
+        ],
+        test=('Your loop map shows causality rather than a timeline, and your risk register names a mechanism with '
+ 'a named owner who has authority to stop work.'),
+        debrief=('Systems thinking is not an abstract philosophy; it is the discipline that catches failures no '
+ 'individual decision-maker can see. The 737 MAX chain is a textbook reinforcing loop: commercial '
+ 'urgency drove airframe reuse, which drove the software fix, which drove the training omission, each '
+ 'step justified by the previous one, with no balancing loop strong enough to interrupt it. Note who '
+ 'could have interrupted it — regulators, test pilots, engineers — and what neutralised them: '
+ 'delegated certification, schedule pressure, and a framing in which raising the concern meant arguing '
+ 'against the commercial case. For AI programmes the parallel is direct. Speed pressure produces a '
+ 'model shipped without evaluation, then a guardrail bolted on, then a monitoring gap because '
+ 'monitoring would slow the launch. The countermeasure is structural, not attitudinal: a named '
+ 'balancing mechanism with the authority to stop the line.'),
+    ),
+    dict(
+        num=12,
+        topic=4,
+        title='Innovation Metrics — Designing KPIs That Change a Decision',
+        objective='Metrics and KPIs for measuring the success of innovation projects; resource management.',
+        desc=("Learners audit vanity metrics against Hubbard's decision test, build a balanced measurement set "
+ 'spanning customer, business and societal value, and separate problem, solution and demand '
+ 'validation.'),
+        build=('A four-metric innovation scorecard where every metric passes the decision test, plus a stated '
+ 'validation plan distinguishing problem, solution and demand.'),
+        services='Padlet Classroom Board, ChatGPT or Microsoft Copilot',
+        case=('Two innovation programmes reported to the same board. Programme A reported ideas submitted, '
+ 'workshops run, staff trained and prototypes built — all rising quarter on quarter. Programme B '
+ 'reported one number: the change in the time it took a customer to complete an application, and the '
+ 'resulting drop in abandoned applications. When budgets tightened, Programme A could not answer the '
+ "question 'what decision would we make differently if this number moved?' and was cut. Its metrics "
+ "measured activity, not consequence. Douglas Hubbard's test is the sharpest available: 'If a "
+ 'measurement matters at all, it is because it must have some conceivable effect on decisions and '
+ "behaviour.' Thoughtworks adds the distinction most teams miss — validating that a problem is real, "
+ 'that a solution works, and that there is demand for it are three separate concerns needing three '
+ 'different tests.'),
+        scenario=("You must present your innovation programme to a board that is deciding next year's budget. You have "
+ 'one slide and four numbers.'),
+        steps=[
+            ('Open the Padlet classroom board, Activity 12 section.', ''),
+            ('List every metric your organisation currently uses to judge innovation. Be honest.', ''),
+            (("Apply Hubbard's test to each: 'what decision would change if this number moved?' Strike out "
+ 'every metric that fails.'), ''),
+            (("Ask the AI: 'Propose 10 KPIs for an innovation programme, split into customer value, business "
+ "value and societal value.'"), ''),
+            ("Apply the decision test to the AI's list too. Note how many fail.", ''),
+            ('Build your four-metric scorecard: one customer, one business, one societal, one leading indicator.', ''),
+            (('For your concept, write one test each for problem validation, solution validation and demand '
+ 'validation.'), ''),
+            ("Post your scorecard and challenge one metric on another group's board using Hubbard's test.", ''),
+            (("DISCUSS — Apply Hubbard's test to 'number of ideas submitted'. What decision would change if it "
+ 'doubled? If none, why is it still so popular?'), ''),
+            (('DISCUSS — Separate problem validation, solution validation and demand validation. Give one test '
+ 'for each for your own concept.'), ''),
+            (('DISCUSS — Which is harder to measure — customer value, business value or societal value — and '
+ 'what happens when you only measure the easy one?'), ''),
+            (('DISCUSS — Your board wants a single number. What do you lose by giving them one, and how do you '
+ 'manage that?'), ''),
+            (('DISCUSS — How could GenAI help build this scorecard, and how could it help you fool yourself '
+ 'with it?'), ''),
+        ],
+        test=('Every metric on your scorecard has a stated decision attached to it, and your three validation tests '
+ 'are genuinely different tests rather than three versions of the same one.'),
+        debrief=("Almost every group's first draft contains at least one activity metric — ideas submitted, workshops "
+ "run, people trained — because they are easy to collect and always go up. Hubbard's test kills them "
+ 'on contact: if no plausible movement in the number would change any decision, the number is '
+ 'decoration and it will not survive a budget review. The three-validation split is the other common '
+ 'gap: a successful prototype test proves the solution works for people who already have the problem, '
+ 'and says nothing about how many people have it or whether they will pay. Teams routinely present '
+ 'solution-validation evidence as if it were demand evidence, which is how confidently-built products '
+ 'launch to silence. On GenAI: it will happily generate a plausible, well-formatted scorecard in '
+ 'seconds, and that fluency is precisely the risk — a metric set that looks professional and measures '
+ 'nothing consequential is harder to challenge than an obviously bad one.'),
+    ),
 ]

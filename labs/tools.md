@@ -1,66 +1,96 @@
 # Tools & Setup — Generative AI for Design Thinking (C924)
 
-Everything you need for the 12 hands-on labs. Every generative feature in this
-course runs in a **web browser** — the tools are general-purpose AI assistants
-and image tools, so there is **nothing to install** and **no coding** involved.
+Everything you need for the 12 case-study labs. Every tool in this course runs
+in a **web browser** — there is **nothing to install**, **no account required**
+for the ed-tools, and **no coding** involved.
 
-## Accounts & software
+## Ed-tools
 
-| Tool | What it's for | Notes |
+Both ed-tools are free and browser-based, hosted at
+<https://alfredang.github.io/>. You join with the code the trainer shares — there
+is no sign-up.
+
+| Tool | What it's for | How you join |
 |---|---|---|
-| **ChatGPT** (chat.openai.com) | A general-purpose AI assistant for research, framing, ideation, prototyping, testing and storytelling | A free account is enough to follow the labs; it can also generate images |
-| **Claude** (claude.ai) | A general-purpose AI assistant; strong on long context and careful drafting | A free account is enough; useful for pasting in longer briefs, reviews and research notes |
-| **Gemini** (gemini.google.com) | Google's general-purpose AI assistant; can also generate images | A free account is enough; handy if your team lives in Google Workspace |
-| **An AI image tool** | Quick concept visuals (Ideate) and low-fidelity wireframes (Prototype) | Use the image generation built into ChatGPT or Gemini, or Microsoft Copilot/Designer; dedicated tools (Adobe Firefly, Leonardo.Ai) also work |
-| **A modern web browser** | Runs all the tools | Chrome, Edge, Safari or Firefox |
-| **Internet connection** | The tools run in the cloud | Required for every step |
-| **A documents / notes folder** | Where you save each reviewed output and prompt | Keep it all in one `Meridian-Design-Thinking-Playbook` folder |
+| **[Design Thinking Studio](https://alfredang.github.io/designthinking/)** | A shared five-stage workspace — Empathise, Define, Ideate, Prototype, Test — where your group posts personas, pain points, problem statements, How-Might-We questions, sketches, prototypes and test results | Trainer clicks *Create New Workspace* and shares the code or QR; you click *Join Workspace*, enter the code and a display name |
+| **[Padlet Classroom Board](https://alfredang.github.io/padlet/)** | An online classroom board for posting, comparing and voting on group output — text, image, link, YouTube or PDF posts into named sections, with likes and comments | Trainer creates the classroom and shares the code; you join and start posting |
 
-You do **not** need all three assistants — any one is enough to complete every
-lab. Where a lab asks you to compare the same prompt across tools, use whichever
-two you have. The prompting and review skills transfer across all of them.
+### Design Thinking Studio — what's in each stage
 
-## The design-thinking tasks you'll do with AI
+| Stage | Sections |
+|---|---|
+| **Empathise** | User Personas · User Pain Points · Interview Notes · Observation Notes · Empathy Map (Says / Thinks / Does / Feels) |
+| **Define** | Problem Statement · How Might We · Key Insights · User Needs · Success Criteria |
+| **Ideate** | Brainstorming Board · Crazy 8s · Solution Sketches · Idea Categories · Voting & Prioritisation |
+| **Prototype** | Description · Screens / Wireframes · Feature List · User Flow · Assumptions · Checklist |
+| **Test** | Test Plan · User Feedback · Test Results · Issues Found · Improvements · Final Recommendations |
 
-| Task | Stage | Where in the course |
-|---|---|---|
-| Set up the toolkit, explore the popular GenAI tools, capture the challenge | Foundations | Lab 1 |
-| Structured prompting, a prompt library, a responsible-AI checklist | Foundations | Lab 2 |
-| Explore use cases, frame the challenge, map where AI adds value | Foundations | Lab 3 |
-| Research plan, interview guide, sentiment analysis | Empathise | Lab 4 |
-| Empathy map and personas | Empathise | Lab 5 |
-| Cluster insights, point-of-view statement, How-Might-We questions | Define | Lab 6 |
-| Brainstorm ideas at scale, perspectives and remix | Ideate | Lab 7 |
-| Score, select and refine concepts, concept visuals | Ideate | Lab 8 |
-| Storyboard, wireframe, service blueprint | Prototype | Lab 9 |
-| Usability test plan, A/B variations, feedback analysis, iterate | Test | Lab 10 |
-| Compelling story, pitch and executive summary | Deliver | Lab 11 |
-| AI-accelerated design sprint, success metrics, embed & assemble the playbook | Deliver | Lab 12 |
+## Generative AI assistant
 
-## The reference pack
+You need **at least one** general-purpose AI assistant. Any of these is enough —
+a free account works for every lab.
 
-The [reference-pack/](reference-pack/) folder contains the fictional inputs the
-labs use:
+| Tool | Notes |
+|---|---|
+| **ChatGPT** (chat.openai.com) | Used in most labs to stress-test positions, synthesise research and draft artefacts |
+| **Claude** (claude.ai) | Strong on long context — useful for pasting in long case material and research notes |
+| **Google Gemini** (gemini.google.com) | Handy if your team works in Google Workspace; can also generate images |
+| **Microsoft Copilot** | Equivalent for the drafting and analysis steps; also generates images |
 
-- **meridian-challenge-brief.md** — the design challenge (used from Lab 1).
-- **meridian-patient-reviews.md** — reviews and survey responses for sentiment
-  analysis (used in Lab 4).
-- **meridian-usability-feedback.md** — sample usability test feedback (used in
-  Lab 10).
+Several labs ask you to have the assistant **argue the opposite case**. A model
+that simply agrees with you is a wasted prompt — push it to find the weakest
+part of your reasoning.
 
-You may substitute your own **non-confidential** challenge and inputs wherever
-you prefer.
+## You'll also need
 
-## Responsible, human-in-the-loop use
+- **A group of three to five people.** Every lab is diagnosed and debriefed as a
+  group, and the `DISCUSS` steps carry as much of the learning as the hands-on
+  ones.
+- **A modern web browser** (Chrome, Edge, Safari or Firefox) and a reliable
+  internet connection.
+- **A real, non-confidential innovation challenge** from your own organisation,
+  to test each lab's transfer question against.
+- **A way to keep your work** — export or screenshot each board so your outputs
+  survive the course.
 
-- **Protect data** — never paste real patient records, personal data or
-  confidential material into a public AI tool. Use the supplied fictional inputs.
-- **Validate with real people** — an AI persona, insight or prediction is a
-  *hypothesis*, never a finding. Confirm with real users.
-- **Check for bias and invention** — watch for stereotypes, over-confident
-  trends on tiny samples, and invented "facts". Fact-check before you use.
-- **Be transparent** — say what was AI-assisted before it informs a real design
-  decision.
+## The 12 case studies
 
-There is **no assessment** in this course — each lab verifies itself with a
-'Test it' step.
+| # | Case | What it teaches |
+|---:|---|---|
+| 1 | Airbnb | Why a method alone does not save a business — Design Thinking vs Lean vs Agile |
+| 2 | Netflix vs Blockbuster | Innovation as an operating system, not a project |
+| 3 | Positioning GenAI | Where generative AI genuinely helps in the loop — and where it invents |
+| 4 | GE Adventure Series | Reframing the problem instead of fixing the machine |
+| 5 | IDEO Shopping Cart | Volume first, then judgement — ideation technique |
+| 6 | Rapid Prototyping with AI | Concept to testable artefact in one hour |
+| 7 | Spotify | Reading a much-copied scaling model honestly |
+| 8 | Hills to Backlog | Converting ideas into epics, features and user stories with GenAI |
+| 9 | Dual-Track Agile | A sprint simulation with discovery running beside delivery |
+| 10 | DBS Bank | Scaling innovation across 25,000 people |
+| 11 | Boeing 737 MAX | Systems thinking and the cost of local optimisation |
+| 12 | Innovation Metrics | Designing KPIs that actually change a decision |
+
+## Before you start
+
+Confirm you can open each of these. If your corporate network blocks any of
+them, tell the trainer before Lab 1.
+
+```text
+https://alfredang.github.io/designthinking/
+https://alfredang.github.io/padlet/
+your AI assistant (chat.openai.com · claude.ai · gemini.google.com · Copilot)
+```
+
+## Safe use of your own examples
+
+Use only examples, data and notes you are authorised to use. The case studies
+are drawn from published accounts; when you transfer them to your own
+organisation, keep the example non-confidential — do not post customer data,
+personal information or commercially sensitive material onto a shared classroom
+board. Treat every AI output as a first draft: a generated persona, insight or
+user story is a starting point to be validated against real user evidence and
+owned by the team, never a decision in itself.
+
+---
+
+*Generative AI for Design Thinking · C924 · © 2026 Tertiary Infotech Academy Pte Ltd*

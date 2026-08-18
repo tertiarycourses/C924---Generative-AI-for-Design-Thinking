@@ -668,11 +668,39 @@ def _topics_by_day():
 _BY_DAY=_topics_by_day()
 _TB={t["num"]:t for t in C.TOPICS}
 _d2=min(2,C.DAYS)
+def _ampm(t):
+    h,m=t.split(":"); h=int(h)
+    return f"{(h-12 if h>12 else (12 if h==0 else h))}:{m}{'am' if h<12 else 'pm'}"
+def _sched_rows(day=1):
+    s=C.SCHEDULE(lambda nums:"") if callable(getattr(C,"SCHEDULE",None)) else getattr(C,"SCHEDULE",{})
+    return s[day][1]
+def _day_shape(day=1):
+    # Derived from course_data.SCHEDULE so the slide can never disagree with the
+    # Lesson Plan (this used to be one hard-coded string, which drifted and also
+    # overflowed the panel). Kept to a few short lines so nothing wraps.
+    rows=_sched_rows(day)
+    agg={}
+    for r in rows: agg[r[3]]=agg.get(r[3],0)+r[2]
+    lunch=agg.get("lunch",0)
+    total=sum(v for k,v in agg.items() if k!="lunch")
+    out=[(f"{_ampm(rows[0][0])} to {_ampm(rows[-1][1])}",1),
+         (f"{total} training minutes per day, excluding lunch",1)]
+    if lunch: out.append((f"{lunch}-minute lunch break",1))
+    if agg.get("break"): out.append((f"{agg['break']} minutes of tea breaks, within training time",1))
+    return out
 _left=[(f"Day 1 — {C.DAY_THEMES[1]}",0)]+[_topic_line(_TB[n]) for n in _BY_DAY.get(1,[]) if n in _TB]
-_right=[(f"Day {_d2} — {C.DAY_THEMES[_d2]}",0)]+[_topic_line(_TB[n]) for n in _BY_DAY.get(_d2,[]) if n in _TB]+[
- ("Daily timing",0),("9:30am–6:30pm · 1-hour lunch · tea breaks within training time",1)]
-two_col(f"Lesson Plan — {C.DAYS} Day{'s' if C.DAYS>1 else ''}, 8 hours/day",_left,_right,
- kicker="SCHEDULE",lhead="Day 1",rhead=f"Day {min(2,C.DAYS)}")
+if C.DAYS==1:
+    # A one-day course has no second day to show — duplicating Day 1 in both
+    # columns wastes the panel, so the right column carries the day's shape.
+    _right=[("Daily timing",0)]+_day_shape(1)
+    _rhead="Timing"
+else:
+    _right=[(f"Day {_d2} — {C.DAY_THEMES[_d2]}",0)]+[_topic_line(_TB[n]) for n in _BY_DAY.get(_d2,[]) if n in _TB]+[
+     ("Daily timing",0)]+_day_shape(1)[:2]
+    _rhead=f"Day {_d2}"
+_hrs=sum(r[2] for r in _sched_rows(1) if r[3]!="lunch")//60
+two_col(f"Lesson Plan — {C.DAYS} Day{'s' if C.DAYS>1 else ''}, {_hrs} hours/day",_left,_right,
+ kicker="SCHEDULE",lhead="Day 1",rhead=_rhead)
 # Learning-outcome tiles built straight from course_data. Optional per-course
 # short titles via course_data.LO_TITLES; otherwise fall back to "LO1", "LO2", …
 _LO_TITLES=getattr(C,"LO_TITLES",[])

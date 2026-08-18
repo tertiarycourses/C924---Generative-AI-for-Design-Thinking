@@ -83,178 +83,190 @@ MINS = approx_minutes()
 DAYS = lab_days()
 
 # ------------------------------------------------------------------ per-lab enrichment
-_PRE_RESP = "Your responsible-AI checklist and prompt library from Lab 2 open beside you."
-_PRE_PLAYBOOK = "Your Meridian-Design-Thinking-Playbook folder and the supplied Meridian challenge brief (labs/reference-pack/) open."
-
 ENRICH = {
  1: dict(
     prereqs=[
-        "A laptop with a modern browser and a reliable internet connection — every generative feature runs in the cloud.",
-        "Access to at least one AI assistant (ChatGPT, Claude or Gemini), signed in, plus an AI image tool available (image generation in ChatGPT/Gemini/Copilot, or Firefly/Leonardo.Ai).",
-        "The supplied Meridian challenge brief open (labs/reference-pack/), and a documents or notes folder for your playbook.",
+        "A group of three to five people — every lab is diagnosed and debriefed as a group.",
+        "The Padlet Classroom Board open at https://alfredang.github.io/padlet/, joined with the trainer's classroom code.",
+        "One generative AI assistant signed in (ChatGPT, Claude, Gemini or Copilot) to stress-test your position.",
     ],
     trouble=[
-        "**An assistant asks you to sign in or hits a usage limit.** Sign in with a free account; if one tool is rate-limited, switch to another of the three — the labs work with any of them.",
-        "**The image tool is not obvious.** Image generation is built into ChatGPT and Gemini and into Microsoft Copilot/Designer — any of these is enough; a dedicated tool is optional.",
-        "**The three tools give quite different answers.** That is expected and is the point of the comparison — the prompt and your review matter more than which tool you use.",
+        "**The group jumps straight to solutions.** That is the exact trap the case is about. Force the question 'what evidence do we have that this is the real problem?' before any solution is posted.",
+        "**Everyone posts the same answer.** Split the three disciplines across group members first, then compare — the disagreement is where the learning is.",
+        "**The AI agrees with everything you paste.** Ask it explicitly to argue the opposite case and name the weakest part of your reasoning; a compliant answer is a wasted prompt.",
     ],
-    challenge="Give all three assistants a slightly harder design task (for example 'suggest three ways AI could help a rushed 10-minute consultation') and note which gave the most useful, specific answer — and why.",
+    challenge="Take a flatlining product in your own organisation and write the 'fly to New York' equivalent — the deliberately unscalable discovery action you could run this month.",
     lo=1,
-    deliverable="Keep your tool-comparison note and your captured Meridian design brief — they open your playbook and set the prompt-review-own habit for every later lab.",
+    deliverable="Keep the Padlet board split across Right Problem / Right Solution / Build It Right, and your group's one-sentence recommendation naming a discovery action before a build action.",
  ),
  2: dict(
     prereqs=[
-        "Completed Lab 1 (your AI toolkit is set up and you have captured the challenge brief).",
-        _PRE_PLAYBOOK,
+        "Completed Lab 1 (you can separate Design Thinking, Lean and Agile on a real case).",
+        "Your group's Padlet board from Lab 1 to build on.",
+        "An AI assistant to summarise and compare the two companies' strategic choices.",
     ],
     trouble=[
-        "**The structured prompt still gives a generic answer.** Make the context slot more specific to Meridian and tighten the constraints; vague context is the usual cause.",
-        "**The template has no clear slots.** Ask the assistant to mark every variable part with [SQUARE BRACKETS] so anyone can reuse it without rewriting it.",
-        "**Unsure what counts as sensitive data.** Treat anything that identifies a real person, a patient, a credential or proprietary material as off-limits for a public assistant — when in doubt, leave it out.",
+        "**The story collapses into 'Blockbuster was stupid'.** They were rationally protecting a profitable business. Name the incentive that made the wrong choice look right — that is the transferable insight.",
+        "**'Operating system' stays abstract.** Force it concrete: what did Netflix measure, who decided, and how quickly could they reverse a decision?",
+        "**The group can't find the parallel at home.** Ask which of your revenue lines you are protecting, and what you would do differently if a competitor had none of that revenue to lose.",
     ],
-    challenge="Rewrite the structured prompt for a completely different challenge of your own (not a clinic) using the same five slots, proving the template travels beyond Meridian.",
-    lo=2,
-    deliverable="Keep your prompt library and one-page responsible-AI checklist open beside you for every remaining lab — they are the craft and the discipline the whole course relies on.",
+    challenge="Name the profitable thing your own organisation is protecting, and describe what a competitor unencumbered by it would build against you.",
+    lo=1,
+    deliverable="Keep the comparison board showing what each company optimised for, and your statement of the incentive that made Blockbuster's decision look rational at the time.",
  ),
  3: dict(
     prereqs=[
-        "Completed Labs 1-2 (toolkit, challenge brief, prompt library and responsible-AI checklist ready).",
-        "Your Lab 1 design brief to hand to paste into the framing prompt.",
+        "Completed Labs 1-2 (you understand the loop the AI is being positioned inside).",
+        "An AI assistant open, and a willingness to fact-check what it produces.",
+        "The Design Thinking Studio at https://alfredang.github.io/designthinking/ for mapping AI onto the five stages.",
     ],
     trouble=[
-        "**The use-case scan feels generic.** Ask for one concrete named example per sector and force three patterns that transfer to a clinic — specificity beats breadth.",
-        "**The framing is too broad.** Narrow to one primary user and one part of the visit; a sharp small scope beats a vague big one.",
-        "**The opportunity map over-claims for AI.** Prompt it to be honest about where AI helps little and where human contact is essential.",
+        "**The AI output looks authoritative and is wrong.** That is the lesson — verify one specific claim it makes and record what it invented. Confident tone is not evidence.",
+        "**The group concludes 'AI is useless here'.** Equally wrong. Map where it genuinely compressed work (synthesis, volume, drafting) as carefully as where it failed.",
+        "**Nobody can tell whether a persona is invented.** Test it against a real signal — a review, a support ticket, a colleague who does the job. If nothing grounds it, mark it unvalidated.",
     ],
-    challenge="Reframe the same challenge for a different primary user (an older, less digitally-confident patient) and see how the opportunity map changes — proving framing drives everything downstream.",
-    lo=3,
-    deliverable="Keep the sector scan, your framed challenge and the opportunity map with safeguards — the plan that guides which stages you lean on AI for.",
+    challenge="Write the one-line rule your team will apply before any AI-generated insight is allowed into a real decision, and name who enforces it.",
+    lo=1,
+    deliverable="Keep your map of the five stages showing where AI helps, where it must be checked, and where it should not be used at all, plus one documented example of an AI-invented detail.",
  ),
  4: dict(
     prereqs=[
-        "Completed Lab 3 (you have a framed challenge and an opportunity map).",
-        "The supplied Meridian patient reviews and survey responses open (labs/reference-pack/), and " + _PRE_RESP,
+        "Completed Labs 1-3 (Day 1 foundations).",
+        "The Design Thinking Studio open and your group joined to the workspace.",
+        "A real process from your own organisation that people complain about, to reframe at the end.",
     ],
     trouble=[
-        "**The sentiment analysis over-states a trend.** Sample sizes here are small — tell the AI to flag low-confidence findings, and read a few raw reviews yourself to confirm.",
-        "**The AI invents a quote or a fact.** It may only use the supplied text — re-prompt with 'use only what the feedback says' and correct anything not supported by a real review.",
-        "**The themes are too generic.** Force the AI to group frustrations by visit stage (booking, waiting, consult, follow-up) and to attach the evidence for each.",
+        "**The reframe is still about the machine.** GE's insight was about how a child experiences the room, not the scanner's specification. Rewrite until the sentence names a person and a feeling.",
+        "**The How-Might-We is a solution in disguise.** 'How might we add cartoons' names the answer. Broaden to the outcome you want the user to have.",
+        "**The empathy map has no contradictions.** You have recorded the polite version — look for a positive quote sitting beside a negative feeling.",
     ],
-    challenge="Take one visit stage and predict what a real 20-minute patient interview would add beyond what the reviews already tell you — the gap is why you still talk to real people.",
-    lo=4,
-    deliverable="Keep the interview guide and the sentiment analysis (with the strongest frustration identified) as the first part of the Empathise section of your playbook.",
+    challenge="Reframe your own organisation's most-complained-about process as a human experience, and write the How-Might-We question that opens it up without prescribing the fix.",
+    lo=2,
+    deliverable="Keep the reframed challenge sentence, the point-of-view statement, the empathy map with at least one named contradiction, and three How-Might-We questions.",
  ),
  5: dict(
     prereqs=[
-        "Completed Lab 4 (you have a sentiment analysis and the strongest frustration).",
-        "Your Lab 4 findings ready to paste into the empathy-map prompt, and " + _PRE_RESP,
+        "Completed Lab 4 (you have a How-Might-We question worth ideating against).",
+        "The Design Thinking Studio Ideate section open, plus a timer.",
+        "An AI assistant to multiply and remix ideas once human volume runs out.",
     ],
     trouble=[
-        "**The empathy map mixes fact and guess.** Ask it to mark every inference separately from quoted evidence, so you know what to check with real patients.",
-        "**The personas feel like stereotypes.** Prompt for distinct, research-grounded groups and strip any assumption not supported by the feedback; mark inferences to validate.",
-        "**Only one real persona emerges.** Force two genuinely distinct groups from the feedback (for example a busy working parent and an older patient) rather than two versions of the same person.",
+        "**The group critiques ideas as they arrive.** Restate the rule: generation and evaluation are separate phases. Judge only in the convergence step.",
+        "**Ideation stalls around ten ideas.** Switch technique — Crazy 8s, Worst Possible Idea or SCAMPER — rather than pushing harder on the same one.",
+        "**The AI produces fifty bland variations.** Give it a perspective ('as a night-shift nurse', 'as the budget holder') and a constraint; unconstrained volume is noise.",
+        "**Convergence picks the safest idea.** Score against impact and desirability, not comfort, and keep one deliberately uncomfortable idea in the shortlist.",
     ],
-    challenge="Take one persona and predict how their answers to your interview questions might differ from the other persona's — testing your empathy for each group.",
-    lo=4,
-    deliverable="Keep the empathy map, personas, per-persona questions and validation notes as the Empathise section of your playbook.",
+    challenge="Run one more divergence round using only the Worst Possible Idea technique, then invert the worst idea into something genuinely promising.",
+    lo=2,
+    deliverable="Keep the full idea list with its volume visible, the technique used at each round, and the shortlist with the reason each idea was selected.",
  ),
  6: dict(
     prereqs=[
-        "Completed Lab 5 (you have an empathy map and personas).",
-        "Your Lab 4-5 findings ready to paste into the clustering prompt, and " + _PRE_RESP,
+        "Completed Lab 5 (you have a selected concept to make tangible).",
+        "An AI assistant with image generation available, or a separate AI image tool.",
+        "Paper and pen — a low-resolution sketch is a legitimate and often better prototype.",
     ],
     trouble=[
-        "**The clusters overlap or are vague.** Ask for 4-6 distinct themes each with its evidence, and merge or split until each names a real, separate need.",
-        "**The point-of-view hides a solution.** A POV should name a user, a need and an insight — no solution; rewrite any POV that already implies the fix.",
-        "**The How-Might-We questions are really solutions.** Trim any HMW that prescribes an answer; a good HMW opens the space rather than closing it.",
+        "**The group polishes instead of testing.** Low resolution is correct. Stop at the time-box and put it in front of someone; a rough artefact tests the assumption just as well.",
+        "**The AI wireframe looks plausible but means nothing.** Ask what specific assumption the prototype tests. If it tests nothing, it is decoration.",
+        "**No one can say what would falsify the concept.** Write the riskiest assumption first, then build only enough to challenge it.",
     ],
-    challenge="Write a second point-of-view statement for a different theme and generate its How-Might-We questions, so you can compare which problem is more worth solving.",
-    lo=5,
-    deliverable="Keep the themes, your chosen focus, the final point-of-view statement and the selected How-Might-We questions as the Define section of your playbook.",
+    challenge="Build a deliberately contrasting second prototype of the same concept, so you test two directions instead of falling in love with one.",
+    lo=2,
+    deliverable="Keep the prototype (sketch, storyboard or AI-generated wireframe), the riskiest assumption it tests, and the feedback from the first person who tried it.",
  ),
  7: dict(
     prereqs=[
-        "Completed Lab 6 (you have a point-of-view and How-Might-We questions).",
-        "Your selected How-Might-We question to hand, and " + _PRE_RESP,
+        "Day 1 completed — you have a framed, ideated and prototyped concept.",
+        "The Padlet Classroom Board open for the group diagnosis.",
+        "An AI assistant to summarise the published accounts of the Spotify model.",
     ],
     trouble=[
-        "**The ideas are safe and repetitive.** Push for range and novelty, and use the perspective and remix prompts — different lenses break the obvious-answer rut.",
-        "**The AI repeats the same idea in different words.** Tell it explicitly to avoid duplicates and to make each idea genuinely distinct.",
-        "**The perspective ideas still feel generic.** Insist each sounds like it came from that person (a rushed nurse, an anxious patient) — the voice should change with the lens.",
+        "**The group treats the model as a blueprint.** Spotify themselves said it was a snapshot, not a framework. The lab is about reading it honestly, including what did not work.",
+        "**'Squads and tribes' becomes a renaming exercise.** Ask what decision rights actually changed. If none did, it is an org chart with new labels.",
+        "**Nobody names the trade-off.** High autonomy costs alignment. Force the group to state what Spotify gave up to get what it got.",
     ],
-    challenge="Generate 5 more ideas under a different extreme constraint ('what if the clinic came to the patient?') to stretch the solution space, then see if any reshape your shortlist.",
-    lo=6,
-    deliverable="Keep the full idea list — the 20, the perspective ideas, the combined concepts and the stretch ideas — and your 6-8 shortlist, as the first part of the Ideate section.",
+    challenge="Describe the one structural change from the model you could genuinely make in your organisation next quarter, and the alignment cost it would create.",
+    lo=3,
+    deliverable="Keep your honest reading of the model — what worked, what was overstated, and the trade-off it makes — plus the one change you would actually adopt.",
  ),
  8: dict(
     prereqs=[
-        "Completed Lab 7 (you have a shortlist of ideas to score).",
-        "Your AI image tool ready for the concept visuals, and " + _PRE_RESP,
+        "Completed Lab 7 (you understand what the delivery track is for).",
+        "Your Day 1 concept and its How-Might-We question to decompose.",
+        "An AI assistant to draft user stories and acceptance criteria for you to correct.",
     ],
     trouble=[
-        "**Scoring feels arbitrary.** Define the criteria clearly (impact, effort, desirability), demand a one-line rationale per score, and remember the score guides — you decide.",
-        "**Concept visuals come out cluttered or off.** Keep the image prompt simple, name the style ('clean flat illustration, no text'), and regenerate; the visual only needs to be reactable, not polished.",
-        "**You are over-attached to one idea.** Set the runners-up aside without deleting them, so a later test can bring one back if the favourite fails.",
+        "**The hill is a feature, not an outcome.** A hill names who, what difference, and how it is measured. 'Build a booking form' is a task, not a hill.",
+        "**AI-generated stories are all the same shape.** They usually are — correct them, split the ones hiding two behaviours, and delete the ones with no user value.",
+        "**Acceptance criteria restate the story.** They must be falsifiable: a tester should be able to say yes or no without asking the author.",
+        "**Estimation turns into hours.** Story points are relative size, not duration. Compare stories against each other, not against a calendar.",
     ],
-    challenge="Generate a concept visual for one idea you rejected, and see whether making it concrete changes your mind — sometimes a picture rescues a good idea a bullet point buried.",
-    lo=6,
-    deliverable="Keep the scoring matrix, your selected and refined concepts and the concept visuals as the Ideate section of your playbook.",
+    challenge="Take the largest story you wrote and split it three different ways — by workflow step, by data variation, and by user type — then argue which split delivers value soonest.",
+    lo=3,
+    deliverable="Keep the hill statement, the decomposition into epics, features and user stories with acceptance criteria, and your notes on what you had to correct in the AI drafts.",
  ),
  9: dict(
     prereqs=[
-        "Completed Lab 8 (you have a selected concept and a concept visual).",
-        "An AI image tool or a low-code/no-code approach for the wireframe, and " + _PRE_RESP,
+        "Completed Lab 8 (you have a backlog to pull from).",
+        "A timer — the sprint simulation is deliberately time-boxed.",
+        "An AI assistant to draft test data and summarise the retrospective.",
     ],
     trouble=[
-        "**The storyboard is abstract.** Force one concrete sentence per frame on what the patient sees, does and feels; a storyboard should read like a scene, not a summary.",
-        "**The wireframe looks too finished.** Keep it low-fidelity — grey boxes, placeholder text, no colour — so testers react to structure, not styling.",
-        "**The service blueprint is thin behind the scenes.** Prompt specifically for back-stage steps and support systems; the value is exposing the hidden work that must happen.",
+        "**Discovery and delivery collapse into one track.** That is the failure mode the lab exists to show. Keep them visibly separate, with discovery running one step ahead.",
+        "**The team pulls unvalidated items.** Only validated backlog items enter the delivery track — that is what makes it dual-track rather than just busy.",
+        "**The retrospective becomes a status update.** Ask what you would change about how you worked, not what you finished.",
+        "**AI writes the retro and nobody disagrees with it.** Use it as a first draft, then have each person add the thing the summary missed.",
     ],
-    challenge="Prototype a second, contrasting concept as a quick storyboard so you can test two directions instead of falling in love with one.",
-    lo=7,
-    deliverable="Keep the storyboard, wireframe and service blueprint — with the riskiest assumption flagged — as the Prototype section of your playbook.",
+    challenge="Run a second, compressed sprint where discovery finds something that invalidates a delivery item, and practise killing that item without argument.",
+    lo=3,
+    deliverable="Keep the two-track board, the validated items that entered delivery, the sprint outcome, and the retrospective with the human additions marked.",
  ),
  10: dict(
     prereqs=[
-        "Completed Lab 9 (you have a prototype and a riskiest assumption).",
-        "The supplied sample usability feedback (labs/reference-pack/), or peers in the room to run a quick test with, and " + _PRE_RESP,
+        "Completed Labs 7-9 (you can run the delivery cadence).",
+        "The Padlet Classroom Board for the scaling diagnosis.",
+        "Your own organisation's size and structure in mind for the transfer question.",
     ],
     trouble=[
-        "**The test plan tests everything.** Focus on the single riskiest assumption; 3-4 tasks and 5 users teach more than a sprawling script.",
-        "**The A/B variations differ in too many ways.** Change one thing between A and B so you can attribute any difference; state the one hypothesis each tests.",
-        "**The AI treats predictions as conclusions.** Insist the outcome prediction is a signal to validate with real patients, and sanity-check severity against how a real patient would feel.",
+        "**Scaling is read as 'more workshops'.** DBS changed how decisions were made and measured. Name the operating-system change, not the training volume.",
+        "**The group can't separate theatre from substance.** Ask what would still be true if the innovation programme's branding disappeared tomorrow.",
+        "**Leadership commitment is treated as a given.** It was earned with evidence. Identify the small validated win that would buy you the next mandate.",
     ],
-    challenge="Design how you would run this test with 5 real patients in a waiting room in under 30 minutes, including how you would stay unbiased and protect their privacy.",
-    lo=7,
-    deliverable="Keep the test plan, A/B variations, feedback analysis, prediction signal and iteration list as the Test section of your playbook.",
+    challenge="Design the first 90 days of a scaling plan for your own organisation, built around one measurable win rather than a launch event.",
+    lo=4,
+    deliverable="Keep your analysis of what DBS actually changed, and a 90-day scaling plan naming the first validated win, its owner and the decision it would unlock.",
  ),
  11: dict(
     prereqs=[
-        "Completed Labs 1-10 (you have the whole project arc — patient, insight, concept and test findings — to tell).",
-        "Your Test findings and your Lab 2 executive-summary template to hand, and " + _PRE_RESP,
+        "Completed Lab 10 (you are thinking at organisational scale).",
+        "The Design Thinking Studio or Padlet board for mapping the system.",
+        "A willingness to sit with an uncomfortable case — this one involves real harm.",
     ],
     trouble=[
-        "**The story leads with the process, not the patient.** Open on a real patient and their frustration; the method is not the story, the human is.",
-        "**The pitch over-claims.** Back every claim with your real research and testing, cut the hype, and mark clearly what still needs validating.",
-        "**The executive summary is too long.** Force it to one page with a three-line lead — challenge, insight, ask — and keep the detail in reserve.",
+        "**The group blames individuals.** Systems thinking looks for the structure that made those decisions rational. Name the incentive and the feedback loop that was missing.",
+        "**The causal map becomes a timeline.** A timeline is sequence; a system map shows loops. Draw at least one loop that reinforces itself.",
+        "**'Local optimisation' stays abstract.** Point at a specific team optimising a specific metric, and trace what that did to the whole.",
     ],
-    challenge="Deliver the first two minutes of the pitch to a partner as if to clinic leadership, then have them ask the single hardest question — and note how you would answer with evidence.",
-    lo=8,
-    deliverable="Keep the story arc, the pitch outline and the executive summary as the Story-tell section of your playbook.",
+    challenge="Map one local optimisation in your own organisation — a team hitting its target in a way that costs another team more — and design the feedback loop that would surface it.",
+    lo=4,
+    deliverable="Keep the system map with its reinforcing loop, the local optimisation identified, and the missing feedback loop you would install to catch it earlier.",
  ),
  12: dict(
     prereqs=[
-        "Completed Labs 1-11 (you have every stage's output and a pitch saved).",
-        "Your Lab 3 success measures and your Lab 11 executive summary to hand, and " + _PRE_RESP,
+        "Completed Labs 10-11 (you can see the system the metrics sit inside).",
+        "Your Day 1 concept and your 90-day scaling plan, to attach metrics to.",
+        "An AI assistant to generate candidate KPIs for you to cut down.",
     ],
     trouble=[
-        "**The design-sprint plan is unrealistic.** Give the AI the real team size and time and tell it to keep each day doable; a plausible-looking full sprint is usually over-full.",
-        "**Metrics drift into vanity numbers.** Keep a small set across process, quality and outcome, tie outcomes to the Lab 3 measures, and cut anything easily gamed.",
-        "**The playbook reads as disconnected sections.** Do a consistency pass so it flows as one story from challenge to tested solution, and lead with the executive summary.",
+        "**Every metric is an activity count.** Workshops run and ideas generated measure effort. Pair each with a customer-value and a business-value measure.",
+        "**No metric would ever change a decision.** Apply the test explicitly: if this number went the wrong way, what would we stop doing? If nothing, cut the metric.",
+        "**The AI produces thirty KPIs.** That is the easy part. The work is cutting to the three you would actually govern by, and stating the threshold for each.",
+        "**Thresholds are set after the fact.** Agree the number that would stop the work before you start, or the metric becomes a justification.",
     ],
-    challenge="Present the executive summary and sprint plan to a partner as if to clinic leadership in two minutes, then have them ask the one hardest question — and note how you would answer with evidence.",
-    lo=8,
-    deliverable="Keep the complete, assembled Meridian Design Thinking Playbook — toolkit, prompts, framing, empathy, define, ideate, prototype, test, story, sprint plan, metrics, embedding plan and executive summary. This is the end-to-end deliverable the course set out to build.",
+    challenge="Write the kill criterion for your own innovation initiative — the specific result that would make you stop — and check whether anyone senior would actually honour it.",
+    lo=4,
+    deliverable="Keep your final set of three to five innovation metrics spanning customer, business and societal value, each with a threshold and the decision it would drive. This is the capstone deliverable of the course.",
  ),
 }
 
@@ -290,7 +302,14 @@ def build_lab(lab):
         f"**Topic 0{topic}:** {TOPIC_TITLE[topic]}  |  **Day {day}**  |  "
         f"**Approx. {mins} min**  |  **Course:** {C.TITLE}\n"
     )
-    if SCENARIO:
+    # This course is case-study driven: each lab carries the real case and a
+    # scenario placing the learner in a comparable organisation. Both come from
+    # the same single source as everything else.
+    if lab.get("case"):
+        parts.append("## The Case\n\n" + lab["case"] + "\n")
+    if lab.get("scenario"):
+        parts.append("## Your Scenario\n\n" + lab["scenario"] + "\n")
+    elif SCENARIO:
         parts.append("## Scenario\n\n" + SCENARIO + "\n")
     parts.append("## Goal\n\n" + lab["objective"] + "\n")
     parts.append("## What you'll build\n\n" + lab["build"] + "\n")
@@ -298,6 +317,8 @@ def build_lab(lab):
     parts.append("## Prerequisites\n\n" + "\n".join("- " + p for p in e["prereqs"]) + "\n")
     parts.append("## Steps\n\n" + steps_md(lab["steps"]) + "\n")
     parts.append("## Test it\n\n" + lab["test"] + "\n")
+    if lab.get("debrief"):
+        parts.append("## Debrief — what this case should surface\n\n" + lab["debrief"] + "\n")
     parts.append("## Troubleshooting\n\n" + "\n".join("- " + t for t in e["trouble"]) + "\n")
     parts.append("## Challenge\n\n" + e["challenge"] + "\n")
     lo = C.LEARNING_OUTCOMES[e["lo"] - 1]
@@ -323,25 +344,23 @@ def build_readme(files):
     md.append(f"# Labs — {C.TITLE}\n")
     md.append(f"**Course Code:** {C.COURSE_CODE}  |  **Version {C.VERSION} · {C.VERSION_DATE}**\n")
     md.append(
-        "All 12 labs build one connected **Meridian Design Thinking Playbook**, which you begin in Lab 1 and "
-        "finish in Lab 12 — taking a fictional community clinic's patient-experience challenge through the full "
-        "Design Thinking process and beyond with ChatGPT, Claude, Gemini and AI image and prototyping tools: "
-        "setting up the toolkit, writing effective design prompts and a responsible-AI checklist, mapping the "
-        "AI-accelerated process and framing the challenge, then Empathise (research, sentiment analysis, empathy "
-        "map, personas), Define (clustering, point-of-view, How-Might-We), Ideate (generate at scale, score, "
-        "select, visualise), Prototype (storyboard, wireframe, service blueprint) and Test (usability plan, A/B, "
-        "feedback analysis, iterate), closing with a compelling story and pitch, an AI-accelerated design sprint, "
-        "success metrics, an embedding plan and an assembled, presented playbook. A Meridian challenge brief with "
-        "sample inputs is supplied in `reference-pack/`; use your own non-confidential challenge wherever you "
-        "prefer. There is **no assessment** — each lab verifies itself with a 'Test it' step.\n"
+        "The 12 labs are case-study driven: across two days you diagnose twelve real organisations and rebuild "
+        "the method for your own. Day 1 sets the foundations — Airbnb on why a method alone does not save a "
+        "business, Netflix vs Blockbuster on innovation as an operating system, and an honest look at where "
+        "generative AI helps and where it invents — then moves into framing and ideation with GE, IDEO and a "
+        "rapid AI prototyping sprint. Day 2 turns to delivery and scale: Spotify's model read honestly, "
+        "converting ideas into an agile backlog with GenAI, a dual-track sprint simulation, then DBS Bank on "
+        "scaling to 25,000 people, Boeing's 737 MAX on systems thinking, and designing innovation metrics that "
+        "change a decision. Every lab runs in the browser on the Design Thinking Studio and Padlet Classroom "
+        "Board at alfredang.github.io — there is nothing to install. There is **no assessment** — each lab "
+        "verifies itself with a 'Test it' step.\n"
     )
     md.append("| Day | Topic | Lab | Title |")
     md.append("|---:|---|---:|---|")
     md.extend(rows)
     md.append("")
     md.append("## Tools\n")
-    md.append("See [tools.md](tools.md) for the accounts and tools used across the labs, and "
-              "[reference-pack/](reference-pack/) for the Meridian challenge brief and sample inputs.")
+    md.append("See [tools.md](tools.md) for the browser-based ed-tools and materials used across the labs.")
     return "\n".join(md) + "\n"
 
 
